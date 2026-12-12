@@ -173,6 +173,13 @@ Darwin)
     --action_env=DEVELOPER_DIR="${DEVELOPER_DIR:-$(xcode-select -p)}"
     --action_env=MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-11.0}"
   )
+  if [[ "${build_platform}" == osx-arm64 && "${target_platform}" == osx-64 ]]; then
+    # MongoDB's .bazelrc otherwise targets the ARM build machine.
+    PLATFORM_BAZEL_ARGS+=(
+      --platforms=//bazel_toolchain:target_platform
+      --cpu=darwin_x86_64
+    )
+  fi
   ;;
 
 *)
@@ -199,15 +206,26 @@ cp -v bazel-bin/install/bin/mongod "${PREFIX}/bin/mongod"
 cp -v bazel-bin/install/bin/mongos "${PREFIX}/bin/mongos"
 chmod +x "${PREFIX}/bin/mongod" "${PREFIX}/bin/mongos"
 
-# dynamic_lookup defers unresolved symbols to load time; fail here instead.
+# Cross builds skip package tests. Verify the requested Mach-O slice before packaging.
 if [ "$(uname -s)" = "Darwin" ]; then
+  case "${target_platform}" in
+    osx-64)    _expected_arch=x86_64 ;;
+    osx-arm64) _expected_arch=arm64 ;;
+    *) echo "Unsupported macOS target: ${target_platform}" >&2; exit 1 ;;
+  esac
   for _bin in mongod mongos; do
+    if ! "${LIPO:-lipo}" "${PREFIX}/bin/${_bin}" -verify_arch "${_expected_arch}"; then
+      echo "ERROR: could not verify ${_expected_arch} in ${_bin} for ${target_platform}" >&2
+      file "${PREFIX}/bin/${_bin}" >&2
+      exit 1
+    fi
+    # dynamic_lookup defers unresolved symbols to load time; fail here instead.
     if nm -m "${PREFIX}/bin/${_bin}" | grep -q "dynamically looked up"; then
       echo "ERROR: ${_bin} has unresolved dynamic_lookup symbols" >&2
       exit 1
     fi
   done
-  unset _bin
+  unset _expected_arch _bin
 fi
 
 # Remove bazel's large symlinked output trees.
