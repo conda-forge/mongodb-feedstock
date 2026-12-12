@@ -98,6 +98,10 @@ Darwin)
     # CacheCombinedExclusive and failing the static_assert at aligned.h:65
     # for the 16-byte NetworkCounter::Together.
     --cxxopt=-DMONGO_CONFIG_MAX_EXTENDED_ALIGNMENT=64
+    # Restore the system libraries linked by MongoDB's Apple toolchain.
+    --linkopt=-Wl,-framework,CoreFoundation
+    --linkopt=-Wl,-framework,Security
+    --linkopt=-lresolv
   )
   PLATFORM_BAZEL_ARGS=(
     # Override .bazelrc :macos default of -c dbg.
@@ -136,7 +140,6 @@ BAZEL_ARGS=(
 # more than nine years ahead. Refresh only a private copy. Keep the same
 # directory depth so the relocated helpers can still find $BUILD_PREFIX/lib.
 bazel_root=$(mktemp -d "${BUILD_PREFIX}/share/mongo-bazel.XXXXXX")
-ls -l "${BUILD_PREFIX}"/share/bazel/install/*/A-server.jar
 cp -R "${BUILD_PREFIX}/share/bazel/install" "${bazel_root}/install"
 find "${bazel_root}/install" -type f -exec touch -mt "$(( $(date +%Y) + 10 ))10101010" {} +
 
@@ -159,6 +162,14 @@ if [ "$(uname -s)" = "Darwin" ]; then
     if ! "${LIPO:-lipo}" "${PREFIX}/bin/${_bin}" -verify_arch "${_expected_arch}"; then
       echo "ERROR: could not verify ${_expected_arch} in ${_bin} for ${target_platform}" >&2
       file "${PREFIX}/bin/${_bin}" >&2
+      exit 1
+    fi
+    # MongoDB links with -undefined dynamic_lookup on macOS; fail if anything was
+    # left to load time. Read all of nm's output so an early match cannot cause
+    # SIGPIPE under pipefail.
+    if ! nm -arch "${_expected_arch}" -m -u "${PREFIX}/bin/${_bin}" |
+        awk '/\(dynamically looked up\)/ { print; bad = 1 } END { exit bad + 0 }' >&2; then
+      echo "ERROR: ${_bin} failed the dynamic_lookup symbol check" >&2
       exit 1
     fi
   done
