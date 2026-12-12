@@ -132,8 +132,16 @@ BAZEL_ARGS=(
   "${DEFINES[@]}"
 )
 
+# conda-forge's Bazel 7.5 checks that its preinstalled files are dated
+# more than nine years ahead. Refresh only a private copy. Keep the same
+# directory depth so the relocated helpers can still find $BUILD_PREFIX/lib.
+bazel_root=$(mktemp -d "${BUILD_PREFIX}/share/mongo-bazel.XXXXXX")
+ls -l "${BUILD_PREFIX}"/share/bazel/install/*/A-server.jar
+cp -R "${BUILD_PREFIX}/share/bazel/install" "${bazel_root}/install"
+find "${bazel_root}/install" -type f -exec touch -mt "$(( $(date +%Y) + 10 ))10101010" {} +
+
 # install-core builds mongod + mongos (per upstream docs/building.md).
-bazel build "${BAZEL_ARGS[@]}" install-core
+bazel --output_user_root="${bazel_root}" build "${BAZEL_ARGS[@]}" install-core
 
 mkdir -p "${PREFIX}/bin"
 cp -v bazel-bin/install/bin/mongod "${PREFIX}/bin/mongod"
@@ -158,5 +166,5 @@ if [ "$(uname -s)" = "Darwin" ]; then
 fi
 
 # Remove bazel's large symlinked output trees.
-bazel clean --expunge || true
+bazel --output_user_root="${bazel_root}" clean --expunge || true
 
