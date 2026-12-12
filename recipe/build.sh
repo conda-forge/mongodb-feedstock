@@ -164,6 +164,10 @@ Darwin)
     # configuration, which --linkopt does not reach.
     --linkopt=-Wl,-undefined,dynamic_lookup
     --host_linkopt=-Wl,-undefined,dynamic_lookup
+    # Restore the system libraries linked by MongoDB's Apple toolchain.
+    --linkopt=-Wl,-framework,CoreFoundation
+    --linkopt=-Wl,-framework,Security
+    --linkopt=-lresolv
   )
   PLATFORM_BAZEL_ARGS=(
     # Override .bazelrc :macos default of -c dbg.
@@ -227,9 +231,10 @@ if [ "$(uname -s)" = "Darwin" ]; then
       file "${PREFIX}/bin/${_bin}" >&2
       exit 1
     fi
-    # dynamic_lookup defers unresolved symbols to load time; fail here instead.
-    if nm -m "${PREFIX}/bin/${_bin}" | grep -q "dynamically looked up"; then
-      echo "ERROR: ${_bin} has unresolved dynamic_lookup symbols" >&2
+    # Read all of nm's output so an early match cannot cause SIGPIPE under pipefail.
+    if ! nm -arch "${_expected_arch}" -m -u "${PREFIX}/bin/${_bin}" |
+        awk '/\(dynamically looked up\)/ { print; bad = 1 } END { exit bad + 0 }' >&2; then
+      echo "ERROR: ${_bin} failed the dynamic_lookup symbol check" >&2
       exit 1
     fi
   done
