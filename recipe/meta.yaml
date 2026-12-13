@@ -15,8 +15,9 @@ source:
     - patches/0005-mozjs-gate-comparison-operators-elementtype-for-msvc-14.4x.patch  # [win]
     - patches/0006-mozjs-protecteddata-drop-redundant-operator-ne-cxx20.patch  # [win]
     - patches/0007-resharding-util-split-nested-literals-for-msvc.patch  # [win]
+    - patches/0008-macos-cross-generators.patch  # [build_platform == "osx-arm64" and target_platform == "osx-64"]
 build:
-  number: 0
+  number: 1
   # MongoDB distributes ppc64le only for Enterprise Edition
   skip: True  # [ppc64le]
 
