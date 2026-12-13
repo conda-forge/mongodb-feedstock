@@ -57,6 +57,10 @@ set "FORCE_NO_FD=1"
 python -c "import sys;sys.path.insert(0,'.');from pathlib import Path;from bazel.auto_header.auto_header import gen_auto_headers as g;from bazel.auto_header.gen_all_headers import spawn_all_headers_thread as s;r=Path.cwd();t,st=s(r);a=g(r);t.join();sys.exit(None if a['ok'] and st['ok'] else 'auto_header generation failed')"
 if errorlevel 1 exit /b 1
 
+REM The upstream wrapper generates the selectors that resmoke.bzl loads during analysis.
+python -X utf8 bazel/resmoke/derive_suite_selectors.py
+if errorlevel 1 exit /b 1
+
 REM Two passes: parallel build (some actions may OOM), then -j1 to finish from cache.
 bazel --output_user_root=D:\b build %BAZEL_ARGS% --//bazel/config:dbg=False --//bazel/config:opt=on --jobs=4 install-core
 bazel --output_user_root=D:\b build %BAZEL_ARGS% --//bazel/config:dbg=False --//bazel/config:opt=on --jobs=1 install-core

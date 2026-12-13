@@ -53,6 +53,9 @@ if not (a['ok'] and s['ok']):
     sys.exit('auto_header generation failed: %r %r' % (a['err'], s['err']))
 "
 
+# The upstream wrapper generates the selectors that resmoke.bzl loads during analysis.
+python -X utf8 bazel/resmoke/derive_suite_selectors.py
+
 DEFINES=(
   # Mongo derives MONGO_VERSION from `git describe`; empty in tarball builds.
   --define=MONGO_VERSION="${PKG_VERSION}"
@@ -239,6 +242,27 @@ if [ "$(uname -s)" = "Darwin" ]; then
     fi
   done
   unset _expected_arch _bin
+fi
+
+# The Intel macOS job skips run_test.py. Check the precompiled JS engine
+# inside both binaries before deleting Bazel's outputs.
+if [[ "${target_platform}" == osx-64 && "${build_platform}" == osx-arm64 ]]; then
+  python - "${PREFIX}/bin" <<'PYTHON'
+import mmap
+import sys
+from pathlib import Path
+
+guest = Path("bazel-bin/src/mongo/scripting/mozjs/wasm/mozjs_wasm_api.cwasm").read_bytes()
+# Wasmtime 44 emits ELF even on macOS. Check ELF64, little-endian and EM_X86_64.
+if not guest.startswith(b"\x7fELF\x02\x01") or int.from_bytes(guest[18:20], "little") != 62:
+    sys.exit("Expected an x86_64 Wasmtime component for osx-64")
+for name in ("mongod", "mongos"):
+    with (Path(sys.argv[1]) / name).open("rb") as f, mmap.mmap(
+        f.fileno(), 0, access=mmap.ACCESS_READ
+    ) as binary:
+        if binary.find(guest) < 0:
+            sys.exit(f"{name} does not embed the expected SpiderMonkey WASM component")
+PYTHON
 fi
 
 # Remove bazel's large symlinked output trees.

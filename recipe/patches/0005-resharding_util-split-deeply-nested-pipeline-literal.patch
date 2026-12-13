@@ -1,53 +1,48 @@
-From d3aa89f2d993b86aa357f0740284c555dad993db Mon Sep 17 00:00:00 2001
+From 96a45787a406f9f9f0202adb0807b4609ff756cc Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
-Date: Sat, 1 Aug 2026 18:10:50 +0200
+Date: Mon, 14 Dec 2026 00:53:11 +0100
 Subject: [PATCH 5/8] resharding_util: split deeply-nested pipeline literals to
  avoid MSVC C1060
 
-createOplogFetchingPipelineForResharding builds two deeply nested
-Doc/Arr/Value brace-initializer literals (the $or match and the
-$cond/$filter/$and $addFields). MSVC's front-end exhausts its heap while
-expanding each single large expression tree and aborts with C1060 (out of
-heap space); Since this is a front-end limit, so codegen flags such as /Od do
-not help.
+Keep the five match clauses separate using MongoDB 9.0 string literals.
 ---
  src/mongo/db/s/resharding/resharding_util.cpp | 31 +++++++++++--------
  1 file changed, 18 insertions(+), 13 deletions(-)
 
 diff --git a/src/mongo/db/s/resharding/resharding_util.cpp b/src/mongo/db/s/resharding/resharding_util.cpp
-index c4817856..0e34a5d8 100644
+index 7338d879..6e3b19e0 100644
 --- a/src/mongo/db/s/resharding/resharding_util.cpp
 +++ b/src/mongo/db/s/resharding/resharding_util.cpp
-@@ -273,21 +273,26 @@ std::unique_ptr<Pipeline> createOplogFetchingPipelineForResharding(
+@@ -294,21 +294,26 @@ std::unique_ptr<Pipeline> createOplogFetchingPipelineForResharding(
      stages.emplace_back(DocumentSourceMatch::create(
          Doc{{"ts", Doc{{"$gte", startAfter.getTs()}}}}.toBson(), expCtx));
  
 -    stages.emplace_back(DocumentSourceMatch::create(
 -        Doc{{"$or",
 -             // Only capture CRUD operations relevant for the `destinedRecipient`.
--             Arr{V{Doc{{"op", Doc{{"$in", Arr{V{"i"_sd}, V{"u"_sd}, V{"d"_sd}, V{"n"_sd}}}}},
+-             Arr{V{Doc{{"op", Doc{{"$in", Arr{V{"i"sv}, V{"u"sv}, V{"d"sv}, V{"n"sv}}}}},
 -                       {"ui", collUUID},
 -                       {"destinedRecipient", recipientShard.toString()}}},
 -                 // Capture all commands. One cannot determine if a command is relevant to the
 -                 // `destinedRecipient` until after oplog chaining via `prevOpTime` is resolved.
--                 V{Doc{{"op", "c"_sd},
+-                 V{Doc{{"op", "c"sv},
 +    // Only capture CRUD operations relevant for the `destinedRecipient`.
-+    Doc crudClause{{"op", Doc{{"$in", Arr{V{"i"_sd}, V{"u"_sd}, V{"d"_sd}, V{"n"_sd}}}}},
++    Doc crudClause{{"op", Doc{{"$in", Arr{V{"i"sv}, V{"u"sv}, V{"d"sv}, V{"n"sv}}}}},
 +                   {"ui", collUUID},
 +                   {"destinedRecipient", recipientShard.toString()}};
 +    // Capture all commands. One cannot determine if a command is relevant to the
 +    // `destinedRecipient` until after oplog chaining via `prevOpTime` is resolved.
-+    Doc applyOpsClause{{"op", "c"_sd},
++    Doc applyOpsClause{{"op", "c"sv},
                         {"o.applyOps", EXISTS},
                         {"o.partialTxn", DNE},
 -                       {"o.prepare", DNE}}},
--                 V{Doc{{"op", "c"_sd}, {"o.commitTransaction", EXISTS}}},
--                 V{Doc{{"op", "c"_sd}, {"o.abortTransaction", EXISTS}}},
--                 V{Doc{{"op", "c"_sd}, {"ui", collUUID}}}}}}
+-                 V{Doc{{"op", "c"sv}, {"o.commitTransaction", EXISTS}}},
+-                 V{Doc{{"op", "c"sv}, {"o.abortTransaction", EXISTS}}},
+-                 V{Doc{{"op", "c"sv}, {"ui", collUUID}}}}}}
 +                       {"o.prepare", DNE}};
-+    Doc commitClause{{"op", "c"_sd}, {"o.commitTransaction", EXISTS}};
-+    Doc abortClause{{"op", "c"_sd}, {"o.abortTransaction", EXISTS}};
-+    Doc uiClause{{"op", "c"_sd}, {"ui", collUUID}};
++    Doc commitClause{{"op", "c"sv}, {"o.commitTransaction", EXISTS}};
++    Doc abortClause{{"op", "c"sv}, {"o.abortTransaction", EXISTS}};
++    Doc uiClause{{"op", "c"sv}, {"ui", collUUID}};
 +    stages.emplace_back(DocumentSourceMatch::create(
 +        Doc{{"$or",
 +             Arr{V{crudClause},
