@@ -1,7 +1,7 @@
-From 7a6c461fc45608416ed11cc6e13ffd8366af8801 Mon Sep 17 00:00:00 2001
+From 6ab0ed34ce43f84dc2084ad858c147e5aa8013a5 Mon Sep 17 00:00:00 2001
 From: Nehal J Wani <nehaljw.kkd1@gmail.com>
 Date: Sun, 7 Jun 2026 16:54:30 +0200
-Subject: [PATCH 01/28] Do not inject debug info unnecessarily
+Subject: [PATCH 01/25] Do not inject debug info unnecessarily
 
 Requires humongous amount of disk space for intermediate objects
 
@@ -11,10 +11,10 @@ Co-authored-by: tropicrainforest <tropicrainforest27017@gmail.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/SConstruct b/SConstruct
-index fd818ece925..3b6afd4920a 100644
+index b40ccd42cc2..b1b3574c436 100644
 --- a/SConstruct
 +++ b/SConstruct
-@@ -3060,7 +3060,7 @@ if env.TargetOSIs('posix'):
+@@ -3079,7 +3079,7 @@ if env.TargetOSIs('posix'):
      env.Append(
          CCFLAGS=[
              "-fasynchronous-unwind-tables",

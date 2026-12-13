@@ -1,7 +1,7 @@
-From 3fad295e07522c9ceb8c794669a78d43c920d4d1 Mon Sep 17 00:00:00 2001
+From f238b0cb0bcd76b6303de77f0a28c04d20b2d2b0 Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Sun, 7 Jun 2026 16:54:35 +0200
-Subject: [PATCH 27/28] resharding_util: split deeply-nested pipeline literals
+Subject: [PATCH 24/25] resharding_util: split deeply-nested pipeline literals
  to avoid MSVC C1060
 
 Windows/MSVC-only: backported from the 8.0 port, since 7.0 and 8.0 share the

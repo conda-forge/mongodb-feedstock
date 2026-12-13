@@ -1,7 +1,7 @@
-From ee9b1be88bd33ae74d22911fbcc89ab16f578be9 Mon Sep 17 00:00:00 2001
+From 25839a8264ad5cd06050d38bec53c1f1b24ee492 Mon Sep 17 00:00:00 2001
 From: "H. Vetinari" <h.vetinari@gmx.com>
 Date: Sun, 7 Jun 2026 16:54:33 +0200
-Subject: [PATCH 15/28] compatibility for boost 1.86
+Subject: [PATCH 15/25] compatibility for boost 1.86
 
 see https://github.com/boostorg/filesystem/issues/320
 
@@ -37,7 +37,7 @@ index 02a30aac334..5fa3013c17c 100644
              boost::system::error_code ec;
              boost::filesystem::rename(absoluteLogpath, renameTarget, ec);
 diff --git a/src/mongo/db/startup_warnings_mongod.cpp b/src/mongo/db/startup_warnings_mongod.cpp
-index af81012ad41..bd3e5889a71 100644
+index d3c975e643d..86e710f24ee 100644
 --- a/src/mongo/db/startup_warnings_mongod.cpp
 +++ b/src/mongo/db/startup_warnings_mongod.cpp
 @@ -32,6 +32,7 @@
@@ -93,7 +93,7 @@ index 4008ac80d9b..fe2abacbfca 100644
      LOGV2_DEBUG(22284, 1, "flushing directory {dir_string}", "dir_string"_attr = dir.string());
  
 diff --git a/src/mongo/scripting/engine.cpp b/src/mongo/scripting/engine.cpp
-index 7faf89e5ae8..85410194a9c 100644
+index 06888be21f5..ba1572db130 100644
 --- a/src/mongo/scripting/engine.cpp
 +++ b/src/mongo/scripting/engine.cpp
 @@ -33,6 +33,7 @@

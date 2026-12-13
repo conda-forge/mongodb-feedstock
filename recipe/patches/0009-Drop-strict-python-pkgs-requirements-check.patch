@@ -1,7 +1,7 @@
-From 770f16da9b759f6e134bf1c43d587fe1c9872c92 Mon Sep 17 00:00:00 2001
+From 0e24697f9034f8934cb283a1e7631d68e83fef4f Mon Sep 17 00:00:00 2001
 From: Nehal J Wani <nehaljw.kkd1@gmail.com>
 Date: Sat, 29 Jan 2022 17:43:42 -0500
-Subject: [PATCH 09/28] Drop strict python pkgs requirements check
+Subject: [PATCH 09/25] Drop strict python pkgs requirements check
 
 ---
  buildscripts/scons.py | 9 ---------

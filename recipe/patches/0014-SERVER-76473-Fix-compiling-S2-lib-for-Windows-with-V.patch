@@ -1,7 +1,7 @@
-From 8fd67e5cc4b5bdb3297afcd32bf596a0630eacc9 Mon Sep 17 00:00:00 2001
+From 7fbf385871941cee2f162c85611254a30eb81344 Mon Sep 17 00:00:00 2001
 From: Henrik Edin <henrik.edin@mongodb.com>
 Date: Tue, 25 Apr 2023 12:17:29 +0000
-Subject: [PATCH 14/28] SERVER-76473 Fix compiling S2 lib for Windows with
+Subject: [PATCH 14/25] SERVER-76473 Fix compiling S2 lib for Windows with
  VS2022
 
 ---

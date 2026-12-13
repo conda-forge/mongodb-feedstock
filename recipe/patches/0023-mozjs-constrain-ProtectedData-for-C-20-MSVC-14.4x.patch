@@ -1,7 +1,7 @@
-From 42ab609f66b8e7db917b31014c337e9a453cee60 Mon Sep 17 00:00:00 2001
+From a863abfff754e16759c7ca466f2ef35fb4bbdc0b Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Sun, 7 Jun 2026 16:54:35 +0200
-Subject: [PATCH 26/28] mozjs: constrain ProtectedData ==/!= for C++20 (MSVC
+Subject: [PATCH 23/25] mozjs: constrain ProtectedData ==/!= for C++20 (MSVC
  14.4x)
 
 Windows/MSVC-only: backported from the 8.0 port, since 7.0 and 8.0 share the

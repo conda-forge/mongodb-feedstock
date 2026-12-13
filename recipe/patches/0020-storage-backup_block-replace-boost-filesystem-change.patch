@@ -1,7 +1,7 @@
-From d4a1587bed32bd0771118d40c84e40706ebf7d5f Mon Sep 17 00:00:00 2001
+From f4c386ee590463506be06dd97accca4252871a7b Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Sun, 7 Jun 2026 16:54:34 +0200
-Subject: [PATCH 23/28] storage/backup_block: replace
+Subject: [PATCH 20/25] storage/backup_block: replace
  boost::filesystem::change_extension (removed in boost 1.87)
 
 backup_block.cpp called boost::filesystem::change_extension, which Boost removed

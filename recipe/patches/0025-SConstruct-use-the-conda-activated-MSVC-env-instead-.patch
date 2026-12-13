@@ -1,7 +1,7 @@
-From ef96e90da216557391991b8586ff76e68cd04f55 Mon Sep 17 00:00:00 2001
+From 9e65ddceee610c52f3be3893c71a35a6f0ecc8da Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Tue, 9 Jun 2026 00:15:41 +0200
-Subject: [PATCH 28/28] SConstruct: use the conda-activated MSVC env instead of
+Subject: [PATCH 25/25] SConstruct: use the conda-activated MSVC env instead of
  a hardcoded VS edition
 
 mongo 7.0 hardcodes VSINSTALLDIR=.../2022/Professional and defaults MSVC_USE_SCRIPT
@@ -13,7 +13,7 @@ configure.
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/SConstruct b/SConstruct
-index 1cada324095..39d1c1cbdb1 100644
+index 39ab6baa8c3..0f2969694cc 100644
 --- a/SConstruct
 +++ b/SConstruct
 @@ -1273,7 +1273,7 @@ def get_windows_sdk_libdir(sdk_version):

@@ -1,7 +1,7 @@
-From b89f299c1f5c3f76afd5aa660ebf928b0fe9692c Mon Sep 17 00:00:00 2001
+From a6e09ea3c901657a1e25f49f7a4cab023d950e8a Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Sun, 7 Jun 2026 16:54:33 +0200
-Subject: [PATCH 16/28] SConstruct: use packaging.version.parse instead of
+Subject: [PATCH 16/25] SConstruct: use packaging.version.parse instead of
  pkg_resources
 
 MongoDB's SConstruct parsed and compared version strings using pkg_resources,
@@ -11,7 +11,7 @@ which setuptools has deprecated and no longer ships by default.
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/SConstruct b/SConstruct
-index f63dd2c9485..1cada324095 100644
+index e55c1a047c7..39ab6baa8c3 100644
 --- a/SConstruct
 +++ b/SConstruct
 @@ -19,7 +19,7 @@ import uuid

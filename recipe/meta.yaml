@@ -1,4 +1,4 @@
-{% set version = "7.0.34" %}
+{% set version = "7.0.50" %}
 
 package:
   name: mongodb
@@ -6,7 +6,7 @@ package:
 
 source:
   url: https://github.com/mongodb/mongo/archive/refs/tags/r{{ version }}.tar.gz
-  sha256: d98f8904d1a0a5683ffd29b320fd1f3615f6090f6bd9447fd016b428e674a8a1
+  sha256: 31757a2af1c3a842f970d533ad2f559483e1b00e2673fd31d64622de4f1bc5f9
   patches:
     - patches/0001-Do-not-inject-debug-info-unnecessarily.patch
     - patches/0002-Fix-icu-namespace-extension-for-un-vendored-icu.patch
@@ -25,18 +25,15 @@ source:
     - patches/0014-SERVER-76473-Fix-compiling-S2-lib-for-Windows-with-V.patch
     - patches/0015-compatibility-for-boost-1.86.patch
     - patches/0016-SConstruct-use-packaging.version.parse-instead-of-pk.patch
-    - patches/0017-document_value-template-ize-RCVector-to-defer-vector.patch
-    - patches/0018-ssl_types-make-SSLX509Name-Entry-operator-a-member.patch
-    - patches/0019-exec-near-define-SearchResult-in-the-header-so-prior.patch
-    - patches/0020-repl-topology_coordinator-include-member_data.h-to-c.patch
-    - patches/0021-pipeline-lite_parsed-out-of-line-dtor-so-vector-Lite.patch
-    - patches/0022-s-write_ops-define-ChildWriteOp-before-WriteOp-so-ve.patch
-    - patches/0023-storage-backup_block-replace-boost-filesystem-change.patch
-    - patches/0024-pcre-drop-ERROR_CONDITION_ATOMIC_ASSERTION_EXPECTED-.patch
-    - patches/0025-mozjs-gate-wrapper-comparison-operators-ElementType-.patch   # [win]
-    - patches/0026-mozjs-constrain-ProtectedData-for-C-20-MSVC-14.4x.patch      # [win]
-    - patches/0027-resharding_util-split-deeply-nested-pipeline-literal.patch   # [win]
-    - patches/0028-SConstruct-use-the-conda-activated-MSVC-env-instead-.patch   # [win]
+    - patches/0017-exec-near-define-SearchResult-in-the-header-so-prior.patch
+    - patches/0018-repl-topology_coordinator-include-member_data.h-to-c.patch
+    - patches/0019-pipeline-lite_parsed-out-of-line-dtor-so-vector-Lite.patch
+    - patches/0020-storage-backup_block-replace-boost-filesystem-change.patch
+    - patches/0021-pcre-drop-ERROR_CONDITION_ATOMIC_ASSERTION_EXPECTED-.patch
+    - patches/0022-mozjs-gate-wrapper-comparison-operators-ElementType-.patch   # [win]
+    - patches/0023-mozjs-constrain-ProtectedData-for-C-20-MSVC-14.4x.patch      # [win]
+    - patches/0024-resharding_util-split-deeply-nested-pipeline-literal.patch   # [win]
+    - patches/0025-SConstruct-use-the-conda-activated-MSVC-env-instead-.patch   # [win]
 build:
   number: 0
   detect_binary_files_with_prefix: false

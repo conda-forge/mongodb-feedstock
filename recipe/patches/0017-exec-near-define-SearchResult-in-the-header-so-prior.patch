@@ -1,43 +1,16 @@
-From faa4d31214daa45059f891d7558381429d3061f8 Mon Sep 17 00:00:00 2001
+From ec79dfc28d67e9e5603713ffd38eedc1ca79df2f Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Sun, 7 Jun 2026 16:54:34 +0200
-Subject: [PATCH 19/28] exec/near: define SearchResult in the header so
+Subject: [PATCH 17/25] exec/near: define SearchResult in the header so
  priority_queue sees a complete type
 
 The near-query executor header declared a std::priority_queue<SearchResult>
 member while SearchResult was only forward-declared above it, and a priority_queue
 needs a complete element type at instantiation (clang-19 / libc++ 22).
 ---
- src/mongo/db/exec/near.cpp | 15 ---------------
- src/mongo/db/exec/near.h   | 13 ++++++++++++-
- 2 files changed, 12 insertions(+), 16 deletions(-)
+ src/mongo/db/exec/near.h | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/src/mongo/db/exec/near.cpp b/src/mongo/db/exec/near.cpp
-index 05bc2735af1..f48623bc406 100644
---- a/src/mongo/db/exec/near.cpp
-+++ b/src/mongo/db/exec/near.cpp
-@@ -114,21 +114,6 @@ PlanStage::StageState NearStage::doWork(WorkingSetID* out) {
-     return nextState;
- }
- 
--/**
-- * Holds a generic search result with a distance computed in some fashion.
-- */
--struct NearStage::SearchResult {
--    SearchResult(WorkingSetID resultID, double distance) : resultID(resultID), distance(distance) {}
--
--    bool operator<(const SearchResult& other) const {
--        // We want increasing distance, not decreasing, so we reverse the <
--        return distance > other.distance;
--    }
--
--    WorkingSetID resultID;
--    double distance;
--};
--
- // Set "toReturn" when NEED_YIELD.
- PlanStage::StageState NearStage::bufferNext(WorkingSetID* toReturn) {
-     //
 diff --git a/src/mongo/db/exec/near.h b/src/mongo/db/exec/near.h
 index 315b7c8f4b8..aeb586663a4 100644
 --- a/src/mongo/db/exec/near.h

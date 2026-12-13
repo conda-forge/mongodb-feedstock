@@ -1,17 +1,17 @@
-From 82789601c770708572e4dda6ef1311932cd21472 Mon Sep 17 00:00:00 2001
+From 5b7179e78059aece067cd86096076f74488771aa Mon Sep 17 00:00:00 2001
 From: Nehal J Wani <nehaljw.kkd1@gmail.com>
 Date: Mon, 25 May 2020 20:34:47 +0000
-Subject: [PATCH 05/28] Fix icu library names for Windows
+Subject: [PATCH 05/25] Fix icu library names for Windows
 
 ---
  SConstruct | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/SConstruct b/SConstruct
-index 16e5d92daa0..7ba43067201 100644
+index 1af557d4d28..b12389fdc04 100644
 --- a/SConstruct
 +++ b/SConstruct
-@@ -5129,14 +5129,14 @@ def doConfigure(myenv):
+@@ -5177,14 +5177,14 @@ def doConfigure(myenv):
          conf.FindSysLibDep("intel_decimal128", ["bid"])
  
      if use_system_version_of_library("icu"):

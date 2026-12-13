@@ -1,7 +1,7 @@
-From 89dc1b1a7e7068ebe070395086bdea201f36247f Mon Sep 17 00:00:00 2001
+From 1117c67760a5b41ac52d7699fc3dfd4e4a120ac1 Mon Sep 17 00:00:00 2001
 From: "H. Vetinari" <h.vetinari@gmx.com>
 Date: Sun, 7 Jun 2026 16:54:32 +0200
-Subject: [PATCH 12/28] use same discovery mechanism for system-boost on win as
+Subject: [PATCH 12/25] use same discovery mechanism for system-boost on win as
 
 Co-authored-by: tropicrainforest <tropicrainforest27017@gmail.com>
 ---
