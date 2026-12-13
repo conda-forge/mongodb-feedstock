@@ -1,4 +1,4 @@
-{% set version = "8.3.7" %}
+{% set version = "8.3.18" %}
 
 package:
   name: mongodb
@@ -6,16 +6,18 @@ package:
 
 source:
   url: https://github.com/mongodb/mongo/archive/refs/tags/r{{ version }}.tar.gz
-  sha256: d0179a61d3e126a6fce328db38e5f7568f24dfb1a33748d1b994b7fe641c7d88
+  sha256: 04d70171e4eb183f8c6fccba75b7c9bde52acc061a841b5db1082ffc50eee6e2
   patches:
     - patches/0001-Disable-mongo_apple_toolchain-registration-for-nativ.patch   # [osx]
     - patches/0002-Make-tool_to_path-basename-check-tolerate-cross-pref.patch
     - patches/0003-mozjs-gate-wrapper-comparison-operators-ElementType-.patch   # [win]
     - patches/0004-mozjs-constrain-ProtectedData-for-C-20-MSVC-14.4x.patch      # [win]
     - patches/0005-resharding_util-split-deeply-nested-pipeline-literal.patch   # [win]
-    - patches/0006-Use-the-target-architecture-in-macOS-cross-build-gen.patch   # [build_platform == "osx-arm64" and target_platform == "osx-64"]
+    - patches/0006-Probe-x86-intrinsics-with-the-target-compiler.patch          # [build_platform == "osx-arm64" and target_platform == "osx-64"]
+    - patches/0007-Include-stdlib.h-for-malloc-and-free-in-fmt.patch            # [osx]
+    - patches/0008-Use-an-explicit-comparator-for-S2-search-states.patch        # [osx]
 build:
-  number: 1
+  number: 0
   # MongoDB distributes ppc64le only for Enterprise Edition
   skip: true  # [ppc64le]
 

@@ -1,7 +1,7 @@
-From 1348e0c8d3cbfd07daf80b2d7a4dea0ad5a2e149 Mon Sep 17 00:00:00 2001
+From d3aa89f2d993b86aa357f0740284c555dad993db Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Sat, 1 Aug 2026 18:10:50 +0200
-Subject: [PATCH 5/6] resharding_util: split deeply-nested pipeline literals to
+Subject: [PATCH 5/8] resharding_util: split deeply-nested pipeline literals to
  avoid MSVC C1060
 
 createOplogFetchingPipelineForResharding builds two deeply nested
@@ -15,7 +15,7 @@ not help.
  1 file changed, 18 insertions(+), 13 deletions(-)
 
 diff --git a/src/mongo/db/s/resharding/resharding_util.cpp b/src/mongo/db/s/resharding/resharding_util.cpp
-index c4817856647..0e34a5d89ae 100644
+index c4817856..0e34a5d8 100644
 --- a/src/mongo/db/s/resharding/resharding_util.cpp
 +++ b/src/mongo/db/s/resharding/resharding_util.cpp
 @@ -273,21 +273,26 @@ std::unique_ptr<Pipeline> createOplogFetchingPipelineForResharding(
