@@ -1,4 +1,4 @@
-From acaf658fd02e8c92bcbe0b0811fa9f4dd747e1fa Mon Sep 17 00:00:00 2001
+From 2ef7304bb4194126f9df525bae3044635257ada5 Mon Sep 17 00:00:00 2001
 From: Nehal J Wani <nehaljw.kkd1@gmail.com>
 Date: Sun, 7 Jun 2026 16:54:31 +0200
 Subject: [PATCH 03/28] Make SCons inherit environment vars
@@ -9,7 +9,7 @@ Co-authored-by: tropicrainforest <tropicrainforest27017@gmail.com>
  1 file changed, 1 insertion(+)
 
 diff --git a/SConstruct b/SConstruct
-index 3b6afd49..16e5d92d 100644
+index 3b6afd4920a..16e5d92daa0 100644
 --- a/SConstruct
 +++ b/SConstruct
 @@ -1699,6 +1699,7 @@ if get_option('build-tools') == 'next':

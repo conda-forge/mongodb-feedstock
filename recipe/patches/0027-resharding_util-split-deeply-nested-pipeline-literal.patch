@@ -1,4 +1,4 @@
-From 2f63cb9ce6400a2d03d0fbb9b2961dc06fc2f81b Mon Sep 17 00:00:00 2001
+From 3fad295e07522c9ceb8c794669a78d43c920d4d1 Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Sun, 7 Jun 2026 16:54:35 +0200
 Subject: [PATCH 27/28] resharding_util: split deeply-nested pipeline literals
@@ -15,7 +15,7 @@ C1060 ("compiler out of heap space").
  1 file changed, 29 insertions(+), 28 deletions(-)
 
 diff --git a/src/mongo/db/s/resharding/resharding_util.cpp b/src/mongo/db/s/resharding/resharding_util.cpp
-index 5a7ca2ef..a8515e3a 100644
+index 5a7ca2ef08b..a8515e3a4bd 100644
 --- a/src/mongo/db/s/resharding/resharding_util.cpp
 +++ b/src/mongo/db/s/resharding/resharding_util.cpp
 @@ -257,21 +257,26 @@ std::unique_ptr<Pipeline, PipelineDeleter> createOplogFetchingPipelineForReshard

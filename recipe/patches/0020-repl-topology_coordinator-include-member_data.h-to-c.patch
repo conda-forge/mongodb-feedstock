@@ -1,4 +1,4 @@
-From 9ac92609a37474f8510e90034a65ebe78a14214a Mon Sep 17 00:00:00 2001
+From a69eb1f8fe9915d061cf1d6300df9c2eae9396b0 Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Sun, 7 Jun 2026 16:54:34 +0200
 Subject: [PATCH 20/28] repl/topology_coordinator: include member_data.h to
@@ -13,7 +13,7 @@ is complete at that point.
  1 file changed, 1 insertion(+)
 
 diff --git a/src/mongo/db/repl/topology_coordinator.h b/src/mongo/db/repl/topology_coordinator.h
-index 727e2447..eaefd9b0 100644
+index 727e2447d02..eaefd9b0291 100644
 --- a/src/mongo/db/repl/topology_coordinator.h
 +++ b/src/mongo/db/repl/topology_coordinator.h
 @@ -37,6 +37,7 @@

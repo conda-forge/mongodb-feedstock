@@ -1,4 +1,4 @@
-From c5c7c98baeb0b6d8010c9c6e61492c6a291a1b50 Mon Sep 17 00:00:00 2001
+From b4c81f05bce73aac48753774a6a22fa07e4cbe74 Mon Sep 17 00:00:00 2001
 From: Nehal J Wani <nehaljw.kkd1@gmail.com>
 Date: Sun, 7 Jun 2026 16:54:31 +0200
 Subject: [PATCH 06/28] Don't force disable auto linking if --use-system-boost
@@ -9,7 +9,7 @@ Co-authored-by: tropicrainforest <tropicrainforest27017@gmail.com>
  1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/SConstruct b/SConstruct
-index 7ba43067..e8217a2f 100644
+index 7ba43067201..e8217a2fd89 100644
 --- a/SConstruct
 +++ b/SConstruct
 @@ -2768,11 +2768,12 @@ elif env.TargetOSIs('windows'):

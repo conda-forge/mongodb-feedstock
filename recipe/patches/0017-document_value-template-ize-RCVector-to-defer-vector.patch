@@ -1,4 +1,4 @@
-From 6b351df626d9fe9227f1f18eb75430a7530442a2 Mon Sep 17 00:00:00 2001
+From da89566ea4e77654d4ea968da4d241b601e54c3c Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Sun, 7 Jun 2026 16:54:33 +0200
 Subject: [PATCH 17/28] document_value: template-ize RCVector to defer
@@ -15,7 +15,7 @@ toolchains tolerated now fails to compile.
  3 files changed, 14 insertions(+), 13 deletions(-)
 
 diff --git a/src/mongo/db/exec/document_value/value.cpp b/src/mongo/db/exec/document_value/value.cpp
-index bb78d59a..3c04fc14 100644
+index bb78d59af98..3c04fc140c6 100644
 --- a/src/mongo/db/exec/document_value/value.cpp
 +++ b/src/mongo/db/exec/document_value/value.cpp
 @@ -136,7 +136,7 @@ void ValueStorage::putDocument(Document&& d) {
@@ -73,7 +73,7 @@ index bb78d59a..3c04fc14 100644
              for (size_t i = 0; i < n; ++i) {
                  size += getArray()[i].getApproximateSize();
 diff --git a/src/mongo/db/exec/document_value/value.h b/src/mongo/db/exec/document_value/value.h
-index e5b92976..6168be9e 100644
+index e5b9297618b..6168be9e37c 100644
 --- a/src/mongo/db/exec/document_value/value.h
 +++ b/src/mongo/db/exec/document_value/value.h
 @@ -110,7 +110,7 @@ public:
@@ -86,7 +86,7 @@ index e5b92976..6168be9e 100644
      explicit Value(const BSONRegEx& re) : _storage(RegEx, re) {}
      explicit Value(const BSONCodeWScope& cws) : _storage(CodeWScope, cws) {}
 diff --git a/src/mongo/db/exec/document_value/value_internal.h b/src/mongo/db/exec/document_value/value_internal.h
-index b19af0e7..55477fb8 100644
+index b19af0e728f..55477fb877e 100644
 --- a/src/mongo/db/exec/document_value/value_internal.h
 +++ b/src/mongo/db/exec/document_value/value_internal.h
 @@ -49,11 +49,12 @@ class Value;

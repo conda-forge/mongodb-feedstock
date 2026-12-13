@@ -1,4 +1,4 @@
-From d0208e885b3978ef2addc714081f094b96f44a38 Mon Sep 17 00:00:00 2001
+From ee9b1be88bd33ae74d22911fbcc89ab16f578be9 Mon Sep 17 00:00:00 2001
 From: "H. Vetinari" <h.vetinari@gmx.com>
 Date: Sun, 7 Jun 2026 16:54:33 +0200
 Subject: [PATCH 15/28] compatibility for boost 1.86
@@ -16,7 +16,7 @@ Co-authored-by: tropicrainforest <tropicrainforest27017@gmail.com>
  6 files changed, 10 insertions(+), 6 deletions(-)
 
 diff --git a/src/mongo/db/initialize_server_global_state.cpp b/src/mongo/db/initialize_server_global_state.cpp
-index 02a30aac..5fa3013c 100644
+index 02a30aac334..5fa3013c17c 100644
 --- a/src/mongo/db/initialize_server_global_state.cpp
 +++ b/src/mongo/db/initialize_server_global_state.cpp
 @@ -33,6 +33,7 @@
@@ -37,7 +37,7 @@ index 02a30aac..5fa3013c 100644
              boost::system::error_code ec;
              boost::filesystem::rename(absoluteLogpath, renameTarget, ec);
 diff --git a/src/mongo/db/startup_warnings_mongod.cpp b/src/mongo/db/startup_warnings_mongod.cpp
-index af81012a..bd3e5889 100644
+index af81012ad41..bd3e5889a71 100644
 --- a/src/mongo/db/startup_warnings_mongod.cpp
 +++ b/src/mongo/db/startup_warnings_mongod.cpp
 @@ -32,6 +32,7 @@
@@ -49,7 +49,7 @@ index af81012a..bd3e5889 100644
  #include <fstream>
  
 diff --git a/src/mongo/db/storage/storage_engine_lock_file_posix.cpp b/src/mongo/db/storage/storage_engine_lock_file_posix.cpp
-index 41fefe73..e8d1d0c0 100644
+index 41fefe73cdf..e8d1d0c08ed 100644
 --- a/src/mongo/db/storage/storage_engine_lock_file_posix.cpp
 +++ b/src/mongo/db/storage/storage_engine_lock_file_posix.cpp
 @@ -57,7 +57,7 @@ void flushMyDirectory(const boost::filesystem::path& file) {
@@ -71,7 +71,7 @@ index 41fefe73..e8d1d0c0 100644
      LOGV2_DEBUG(22275, 1, "flushing directory {dir_string}", "dir_string"_attr = dir.string());
  
 diff --git a/src/mongo/db/storage/storage_engine_metadata.cpp b/src/mongo/db/storage/storage_engine_metadata.cpp
-index 4008ac80..fe2abacb 100644
+index 4008ac80d9b..fe2abacbfca 100644
 --- a/src/mongo/db/storage/storage_engine_metadata.cpp
 +++ b/src/mongo/db/storage/storage_engine_metadata.cpp
 @@ -222,7 +222,7 @@ void flushMyDirectory(const boost::filesystem::path& file) {
@@ -93,7 +93,7 @@ index 4008ac80..fe2abacb 100644
      LOGV2_DEBUG(22284, 1, "flushing directory {dir_string}", "dir_string"_attr = dir.string());
  
 diff --git a/src/mongo/scripting/engine.cpp b/src/mongo/scripting/engine.cpp
-index 7faf89e5..85410194 100644
+index 7faf89e5ae8..85410194a9c 100644
 --- a/src/mongo/scripting/engine.cpp
 +++ b/src/mongo/scripting/engine.cpp
 @@ -33,6 +33,7 @@
@@ -105,7 +105,7 @@ index 7faf89e5..85410194 100644
  
  #include "mongo/base/string_data.h"
 diff --git a/src/mongo/util/stacktrace_windows.cpp b/src/mongo/util/stacktrace_windows.cpp
-index 5d0fbccc..f9510a6a 100644
+index 5d0fbccc46a..f9510a6ada3 100644
 --- a/src/mongo/util/stacktrace_windows.cpp
 +++ b/src/mongo/util/stacktrace_windows.cpp
 @@ -39,6 +39,7 @@

@@ -1,4 +1,4 @@
-From ddec2d1c5f2076f67575b0650f12a2ed7d3e1554 Mon Sep 17 00:00:00 2001
+From 24cb27753c705c2d35afa30896617980baff7c60 Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Sun, 7 Jun 2026 16:54:34 +0200
 Subject: [PATCH 21/28] pipeline/lite_parsed: out-of-line dtor so
@@ -12,7 +12,7 @@ where LiteParsedPipeline is complete, so the vector is only instantiated there.
  2 files changed, 4 insertions(+)
 
 diff --git a/src/mongo/db/pipeline/lite_parsed_document_source.cpp b/src/mongo/db/pipeline/lite_parsed_document_source.cpp
-index 0855526e..3224119e 100644
+index 0855526e0c5..3224119e9f2 100644
 --- a/src/mongo/db/pipeline/lite_parsed_document_source.cpp
 +++ b/src/mongo/db/pipeline/lite_parsed_document_source.cpp
 @@ -104,6 +104,8 @@ LiteParsedDocumentSourceNestedPipelines::LiteParsedDocumentSourceNestedPipelines
@@ -25,7 +25,7 @@ index 0855526e..3224119e 100644
  LiteParsedDocumentSourceNestedPipelines::getInvolvedNamespaces() const {
      stdx::unordered_set<NamespaceString> involvedNamespaces;
 diff --git a/src/mongo/db/pipeline/lite_parsed_document_source.h b/src/mongo/db/pipeline/lite_parsed_document_source.h
-index 62a29311..39e97854 100644
+index 62a29311bd4..39e9785428b 100644
 --- a/src/mongo/db/pipeline/lite_parsed_document_source.h
 +++ b/src/mongo/db/pipeline/lite_parsed_document_source.h
 @@ -345,6 +345,8 @@ public:

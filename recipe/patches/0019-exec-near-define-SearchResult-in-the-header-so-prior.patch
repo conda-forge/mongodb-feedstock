@@ -1,4 +1,4 @@
-From 8ce3b665b75a306afc80ad9792f9e7e93fa67c4e Mon Sep 17 00:00:00 2001
+From faa4d31214daa45059f891d7558381429d3061f8 Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Sun, 7 Jun 2026 16:54:34 +0200
 Subject: [PATCH 19/28] exec/near: define SearchResult in the header so
@@ -13,7 +13,7 @@ needs a complete element type at instantiation (clang-19 / libc++ 22).
  2 files changed, 12 insertions(+), 16 deletions(-)
 
 diff --git a/src/mongo/db/exec/near.cpp b/src/mongo/db/exec/near.cpp
-index 05bc2735..f48623bc 100644
+index 05bc2735af1..f48623bc406 100644
 --- a/src/mongo/db/exec/near.cpp
 +++ b/src/mongo/db/exec/near.cpp
 @@ -114,21 +114,6 @@ PlanStage::StageState NearStage::doWork(WorkingSetID* out) {
@@ -39,7 +39,7 @@ index 05bc2735..f48623bc 100644
  PlanStage::StageState NearStage::bufferNext(WorkingSetID* toReturn) {
      //
 diff --git a/src/mongo/db/exec/near.h b/src/mongo/db/exec/near.h
-index 315b7c8f..aeb58666 100644
+index 315b7c8f4b8..aeb586663a4 100644
 --- a/src/mongo/db/exec/near.h
 +++ b/src/mongo/db/exec/near.h
 @@ -179,7 +179,18 @@ private:

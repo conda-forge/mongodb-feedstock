@@ -1,4 +1,4 @@
-From 2ddb495443e9159d44d05f4af8ff40b13029a7a0 Mon Sep 17 00:00:00 2001
+From 99ca830b9abf55b3ba120c2dcfac1d24c412e4ee Mon Sep 17 00:00:00 2001
 From: Nehal J Wani <nehaljw.kkd1@gmail.com>
 Date: Sun, 7 Jun 2026 16:54:31 +0200
 Subject: [PATCH 04/28] Use platform specific TimeStamp implementation
@@ -9,7 +9,7 @@ Co-authored-by: tropicrainforest <tropicrainforest27017@gmail.com>
  1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/src/third_party/mozjs/SConscript b/src/third_party/mozjs/SConscript
-index b83e106b..4bbe345f 100644
+index b83e106b576..4bbe345f65c 100644
 --- a/src/third_party/mozjs/SConscript
 +++ b/src/third_party/mozjs/SConscript
 @@ -171,8 +171,15 @@ else:
