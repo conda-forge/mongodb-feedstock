@@ -1,7 +1,7 @@
 From 6b5ac27c4d88d00bbe448dda8a4f42da801d5281 Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Thu, 18 Jun 2026 23:13:25 +0200
-Subject: [PATCH 06/10] mozjs: constrain ProtectedData ==/!= for C++20 (MSVC
+Subject: [PATCH 06/11] mozjs: constrain ProtectedData ==/!= for C++20 (MSVC
  14.4x)
 
 ProtectedData declares == and != via DECLARE_BOOL_OPERATORS. Under C++20

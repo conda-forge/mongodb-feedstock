@@ -1,7 +1,7 @@
 From bf6d89885410b0f0dcd14f1a5db7ebf06eff642c Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Thu, 18 Jun 2026 23:07:13 +0200
-Subject: [PATCH 01/10] Remove unguarded enterprise-module headers from
+Subject: [PATCH 01/11] Remove unguarded enterprise-module headers from
  core_headers_library
 
 The core_headers_library target in src/BUILD.bazel lists

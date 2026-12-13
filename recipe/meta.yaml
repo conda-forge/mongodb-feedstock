@@ -18,6 +18,7 @@ source:
     - patches/0008-Probe-x86-intrinsics-with-the-target-compiler.patch          # [build_platform == "osx-arm64" and target_platform == "osx-64"]
     - patches/0009-Fix-Boost-enum-constants-for-Clang.patch                     # [osx]
     - patches/0010-Initialize-archived-time-fields-explicitly.patch             # [linux]
+    - patches/0011-Use-an-explicit-comparator-for-S2-search-states.patch        # [osx]
 build:
   number: 0
   # MongoDB distributes ppc64le only for Enterprise Edition

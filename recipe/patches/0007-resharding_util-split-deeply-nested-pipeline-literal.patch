@@ -1,7 +1,7 @@
 From cd6a78e2a8157a117f2adb056b00c6bbf70bc74a Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Thu, 18 Jun 2026 23:13:28 +0200
-Subject: [PATCH 07/10] resharding_util: split deeply-nested pipeline literals
+Subject: [PATCH 07/11] resharding_util: split deeply-nested pipeline literals
  to avoid MSVC C1060
 
 createOplogFetchingPipelineForResharding builds two deeply nested
