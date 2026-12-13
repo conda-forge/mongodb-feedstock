@@ -1,7 +1,7 @@
-From 9ac92609a37474f8510e90034a65ebe78a14214a Mon Sep 17 00:00:00 2001
+From 7b25df19cc4d8040f4b64278f79c4a3ec41c1c81 Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Sun, 7 Jun 2026 16:54:34 +0200
-Subject: [PATCH 20/28] repl/topology_coordinator: include member_data.h to
+Subject: [PATCH 18/26] repl/topology_coordinator: include member_data.h to
  complete vector<MemberData> element
 
 topology_coordinator.h holds a std::vector<MemberData> but relied on a forward

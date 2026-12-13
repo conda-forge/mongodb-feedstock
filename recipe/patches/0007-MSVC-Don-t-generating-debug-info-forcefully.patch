@@ -1,7 +1,7 @@
-From 1c58c662cda8f6b57ec88e40db178728422ae0f3 Mon Sep 17 00:00:00 2001
+From f40c6801260a3c43cd84dff028270fd1115d5608 Mon Sep 17 00:00:00 2001
 From: Nehal J Wani <nehaljw.kkd1@gmail.com>
 Date: Sun, 7 Jun 2026 16:54:31 +0200
-Subject: [PATCH 07/28] MSVC: Don't generating debug info forcefully
+Subject: [PATCH 07/26] MSVC: Don't generating debug info forcefully
 
 Co-authored-by: tropicrainforest <tropicrainforest27017@gmail.com>
 ---
@@ -10,10 +10,10 @@ Co-authored-by: tropicrainforest <tropicrainforest27017@gmail.com>
  2 files changed, 22 insertions(+), 22 deletions(-)
 
 diff --git a/SConstruct b/SConstruct
-index e8217a2f..f63dd2c9 100644
+index 96661bc2..e55c1a04 100644
 --- a/SConstruct
 +++ b/SConstruct
-@@ -2893,11 +2893,11 @@ elif env.TargetOSIs('windows'):
+@@ -2912,11 +2912,11 @@ elif env.TargetOSIs('windows'):
      # Don't send error reports in case of internal compiler error
      env.Append(CCFLAGS=["/errorReport:none"])
  
@@ -30,7 +30,7 @@ index e8217a2f..f63dd2c9 100644
  
      # The SCons built-in pdbGenerator always adds /DEBUG, but we would like
      # control over that flag so that users can override with /DEBUG:fastlink
-@@ -2910,18 +2910,18 @@ elif env.TargetOSIs('windows'):
+@@ -2929,18 +2929,18 @@ elif env.TargetOSIs('windows'):
  
      env['_PDB'] = pdbGenerator
  
@@ -61,7 +61,7 @@ index e8217a2f..f63dd2c9 100644
  
      # /MD:  use the multithreaded, DLL version of the run-time library (MSVCRT.lib/MSVCR###.DLL)
      # /MDd: Defines _DEBUG, _MT, _DLL, and uses MSVCRTD.lib/MSVCRD###.DLL
-@@ -2999,8 +2999,8 @@ elif env.TargetOSIs('windows'):
+@@ -3018,8 +3018,8 @@ elif env.TargetOSIs('windows'):
          ], )
  
  # When building on visual studio, this sets the name of the debug symbols file

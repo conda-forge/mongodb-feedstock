@@ -1,7 +1,7 @@
-From ec1bdb8e0beb5c8a539c90ac32aa40c8c8190a41 Mon Sep 17 00:00:00 2001
+From edcef742cab961bcd7a3e2afee20896ff3025472 Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Sun, 7 Jun 2026 16:54:34 +0200
-Subject: [PATCH 24/28] pcre: drop ERROR_CONDITION_ATOMIC_ASSERTION_EXPECTED
+Subject: [PATCH 21/26] pcre: drop ERROR_CONDITION_ATOMIC_ASSERTION_EXPECTED
  (removed in pcre2 10.45)
 
 MongoDB vendors pcre2 10.40, whose header defines the error constant

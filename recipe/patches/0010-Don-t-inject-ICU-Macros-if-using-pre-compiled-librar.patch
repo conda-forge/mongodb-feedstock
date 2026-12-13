@@ -1,7 +1,7 @@
-From 1e9ab3d2ff67bdc11864a5881bc3e48420eeaf37 Mon Sep 17 00:00:00 2001
+From f0bbb4cc98530a2e32d59c5f871cea8479043d70 Mon Sep 17 00:00:00 2001
 From: Nehal J Wani <nehaljw.kkd1@gmail.com>
 Date: Sun, 7 Jun 2026 16:54:32 +0200
-Subject: [PATCH 10/28] Don't inject ICU Macros if using pre-compiled library
+Subject: [PATCH 10/26] Don't inject ICU Macros if using pre-compiled library
 
 Co-authored-by: tropicrainforest <tropicrainforest27017@gmail.com>
 ---

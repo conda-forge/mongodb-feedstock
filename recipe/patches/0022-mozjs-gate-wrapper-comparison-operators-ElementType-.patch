@@ -1,7 +1,7 @@
-From 68df079c7fe7d6c5b32e41fdb617621033f9b88c Mon Sep 17 00:00:00 2001
+From da926ed064c8c7f48207abb4d6929b0fbd2564c9 Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Sun, 7 Jun 2026 16:54:35 +0200
-Subject: [PATCH 25/28] mozjs: gate wrapper-comparison operators ElementType
+Subject: [PATCH 22/26] mozjs: gate wrapper-comparison operators ElementType
  behind DefineComparisonOps for MSVC 14.4x
 
 Windows/MSVC-only: backported from the 8.0 port, since 7.0 and 8.0 share the

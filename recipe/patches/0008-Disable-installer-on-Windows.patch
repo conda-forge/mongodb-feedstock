@@ -1,7 +1,7 @@
-From cdead67c01da8f1a63a910eb617fae3efdc65916 Mon Sep 17 00:00:00 2001
+From 5b9e8ae9a979cc8c5ddfdf47dd8afaff5349c5ed Mon Sep 17 00:00:00 2001
 From: Nehal J Wani <nehaljw.kkd1@gmail.com>
 Date: Sun, 11 Jul 2021 23:31:20 -0400
-Subject: [PATCH 08/28] Disable installer on Windows
+Subject: [PATCH 08/26] Disable installer on Windows
 
 ---
  src/mongo/SConscript | 2 +-

@@ -1,7 +1,7 @@
-From 8ce3b665b75a306afc80ad9792f9e7e93fa67c4e Mon Sep 17 00:00:00 2001
+From 749ca88f49835986cec613db9894906ceb8fe81f Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Sun, 7 Jun 2026 16:54:34 +0200
-Subject: [PATCH 19/28] exec/near: define SearchResult in the header so
+Subject: [PATCH 17/26] exec/near: define SearchResult in the header so
  priority_queue sees a complete type
 
 The near-query executor header declared a std::priority_queue<SearchResult>
@@ -13,12 +13,12 @@ needs a complete element type at instantiation (clang-19 / libc++ 22).
  2 files changed, 12 insertions(+), 16 deletions(-)
 
 diff --git a/src/mongo/db/exec/near.cpp b/src/mongo/db/exec/near.cpp
-index 05bc2735..f48623bc 100644
+index 4cb2e558..f48623bc 100644
 --- a/src/mongo/db/exec/near.cpp
 +++ b/src/mongo/db/exec/near.cpp
-@@ -114,21 +114,6 @@ PlanStage::StageState NearStage::doWork(WorkingSetID* out) {
-     return nextState;
- }
+@@ -42,21 +42,6 @@ namespace mongo {
+ using std::unique_ptr;
+ using std::vector;
  
 -/**
 - * Holds a generic search result with a distance computed in some fashion.
@@ -35,9 +35,9 @@ index 05bc2735..f48623bc 100644
 -    double distance;
 -};
 -
- // Set "toReturn" when NEED_YIELD.
- PlanStage::StageState NearStage::bufferNext(WorkingSetID* toReturn) {
-     //
+ NearStage::NearStage(ExpressionContext* expCtx,
+                      const char* typeName,
+                      StageType type,
 diff --git a/src/mongo/db/exec/near.h b/src/mongo/db/exec/near.h
 index 315b7c8f..aeb58666 100644
 --- a/src/mongo/db/exec/near.h

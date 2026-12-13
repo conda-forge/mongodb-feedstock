@@ -1,7 +1,7 @@
-From ddec2d1c5f2076f67575b0650f12a2ed7d3e1554 Mon Sep 17 00:00:00 2001
+From f272a037050173a0eef08f04d97035aebeeefe89 Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Sun, 7 Jun 2026 16:54:34 +0200
-Subject: [PATCH 21/28] pipeline/lite_parsed: out-of-line dtor so
+Subject: [PATCH 19/26] pipeline/lite_parsed: out-of-line dtor so
  vector<LiteParsedPipeline> instantiates where complete
 
 Declare the destructor in the header and define it out-of-line in the .cpp,
