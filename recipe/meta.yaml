@@ -1,4 +1,4 @@
-{% set version = "8.3.18" %}
+{% set version = "9.0.9" %}
 
 package:
   name: mongodb
@@ -6,7 +6,7 @@ package:
 
 source:
   url: https://github.com/mongodb/mongo/archive/refs/tags/r{{ version }}.tar.gz
-  sha256: 04d70171e4eb183f8c6fccba75b7c9bde52acc061a841b5db1082ffc50eee6e2
+  sha256: f25a7e0289969092c2a3e96023b8943b854b42100c442b4d3abd3ef7b83c7f8b
   patches:
     - patches/0001-Disable-mongo_apple_toolchain-registration-for-nativ.patch   # [osx]
     - patches/0002-Make-tool_to_path-basename-check-tolerate-cross-pref.patch
