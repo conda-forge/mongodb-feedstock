@@ -1,4 +1,4 @@
-{% set version = "8.0.23" %}
+{% set version = "8.0.40" %}
 
 package:
   name: mongodb
@@ -6,7 +6,7 @@ package:
 
 source:
   url: https://github.com/mongodb/mongo/archive/refs/tags/r{{ version }}.tar.gz
-  sha256: 11f28fb5f5f28ab69fb9818644f416b614580fb17bb7e46b6be93762c990b07d
+  sha256: 637ff9f030110b86b245ce9e6e8d5036cd1f551e231570f96787d63e1c9e4c70
   patches:
     - patches/0001-Remove-unguarded-enterprise-module-headers-from-core.patch
     - patches/0002-Disable-mongo_apple_toolchain-registration-for-nativ.patch   # [osx]
@@ -17,7 +17,7 @@ source:
     - patches/0007-resharding-util-split-nested-literals-for-msvc.patch         # [win]
     - patches/0008-Use-the-target-architecture-in-macOS-cross-build-gen.patch   # [build_platform == "osx-arm64" and target_platform == "osx-64"]
 build:
-  number: 1
+  number: 0
   # MongoDB distributes ppc64le only for Enterprise Edition
   skip: True  # [ppc64le]
 

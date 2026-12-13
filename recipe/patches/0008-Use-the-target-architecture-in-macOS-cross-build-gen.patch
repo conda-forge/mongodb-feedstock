@@ -1,4 +1,4 @@
-From 672a0b35b94c4a117d6646d0d9d216dea3da1fa0 Mon Sep 17 00:00:00 2001
+From 274fa8b9b24859f615c63bc08e4dc5593ca18ec8 Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Sat, 12 Dec 2026 19:30:30 +0100
 Subject: [PATCH 8/8] Use the target architecture in macOS cross-build
@@ -8,69 +8,24 @@ Keep Python generators on the build host, pass the target
 architecture to the version generator and probe x86 intrinsics
 with the target compiler.
 ---
- bazel/toolchains/python/python_toolchain.BUILD.tmpl | 1 -
- src/mongo/util/BUILD.bazel                          | 3 +++
- src/mongo/util/version_constants_gen.py             | 5 +++--
- src/third_party/wiredtiger/wt_config_header.py      | 5 ++---
- 4 files changed, 8 insertions(+), 6 deletions(-)
+ src/mongo/util/BUILD.bazel                     | 3 +++
+ src/third_party/wiredtiger/wt_config_header.py | 5 ++---
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/bazel/toolchains/python/python_toolchain.BUILD.tmpl b/bazel/toolchains/python/python_toolchain.BUILD.tmpl
-index fa9e1a5e4d5..199b525397f 100644
---- a/bazel/toolchains/python/python_toolchain.BUILD.tmpl
-+++ b/bazel/toolchains/python/python_toolchain.BUILD.tmpl
-@@ -35,7 +35,6 @@ py_runtime_pair(
- toolchain(
-     name = "python_toolchain",
-     exec_compatible_with = [{constraints}],
--    target_compatible_with = [{constraints}],
-     toolchain = ":py_runtime_pair",
-     toolchain_type = "@bazel_tools//tools/python:toolchain_type",
- )
-\ No newline at end of file
 diff --git a/src/mongo/util/BUILD.bazel b/src/mongo/util/BUILD.bazel
-index 0ca2daff0f7..0c1ac257eff 100644
+index 1ca310cdfb9..d6c72578f50 100644
 --- a/src/mongo/util/BUILD.bazel
 +++ b/src/mongo/util/BUILD.bazel
-@@ -1017,6 +1017,9 @@ generate_config_header(
+@@ -1027,6 +1027,9 @@ generate_config_header(
      }) | select({
          "//bazel/config:build_enterprise_enabled": {"build_enterprise_enabled": "1"},
          "//conditions:default": {},
 +    }) | select({
-+        "//bazel/config:macos_x86_64": {"target_arch": "x86_64"},
++        "//bazel/config:macos_x86_64": {"TARGET_ARCH": "x86_64"},
 +        "//conditions:default": {},
      }),
      logfile = "version_constants_gen.log",
      output = "version_impl.cpp",
-diff --git a/src/mongo/util/version_constants_gen.py b/src/mongo/util/version_constants_gen.py
-index 02be62984b2..8f82683ac07 100644
---- a/src/mongo/util/version_constants_gen.py
-+++ b/src/mongo/util/version_constants_gen.py
-@@ -100,6 +100,7 @@ def get_toolchain_ver(tool, compiler_path, env_vars):
- #   inVersion: <bool> : should it be included in --version output
- # The `value` field will be passed to bazel
- def default_buildinfo_environment_data(compiler_path, extra_definitions, env_vars):
-+    arch = extra_definitions.get("target_arch") or platform.machine().lower()
-     data = (
-         (
-             "distmod",
-@@ -109,7 +110,7 @@ def default_buildinfo_environment_data(compiler_path, extra_definitions, env_var
-         ),
-         (
-             "distarch",
--            platform.machine().lower(),
-+            arch,
-             True,
-             True,
-         ),
-@@ -145,7 +146,7 @@ def default_buildinfo_environment_data(compiler_path, extra_definitions, env_var
-         ),
-         (
-             "target_arch",
--            platform.machine().lower(),
-+            arch,
-             True,
-             True,
-         ),
 diff --git a/src/third_party/wiredtiger/wt_config_header.py b/src/third_party/wiredtiger/wt_config_header.py
 index 122047dd502..d6e0b2bbd15 100644
 --- a/src/third_party/wiredtiger/wt_config_header.py

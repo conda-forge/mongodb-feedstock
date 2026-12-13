@@ -1,4 +1,4 @@
-From 178b58e86063039e3a102ba8c19d82f3e8df5a76 Mon Sep 17 00:00:00 2001
+From 85b725177ae31f78a18d3441f2e5d45e399b6a63 Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Thu, 18 Jun 2026 23:07:13 +0200
 Subject: [PATCH 1/8] Remove unguarded enterprise-module headers from

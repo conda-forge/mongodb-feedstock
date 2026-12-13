@@ -1,4 +1,4 @@
-From 288771656953570145d0d3c754569737520cc4a3 Mon Sep 17 00:00:00 2001
+From f4bde4f43428f0bbefadc06f5fcb198edde8f27d Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Thu, 18 Jun 2026 23:09:43 +0200
 Subject: [PATCH 3/8] Add explicit rules_cc bazel_dep for apparent-name

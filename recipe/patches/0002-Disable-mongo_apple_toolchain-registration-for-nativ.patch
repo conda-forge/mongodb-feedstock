@@ -1,4 +1,4 @@
-From acd73eb77a7c8c0764dacfaa94c079165efaa000 Mon Sep 17 00:00:00 2001
+From f794a092e074b656d97a985a6a00ae8f61d859fa Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Thu, 18 Jun 2026 23:08:27 +0200
 Subject: [PATCH 2/8] Disable mongo_apple_toolchain registration for native
