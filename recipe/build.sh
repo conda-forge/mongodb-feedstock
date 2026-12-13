@@ -164,6 +164,10 @@ Darwin)
     # configuration, which --linkopt does not reach.
     --linkopt=-Wl,-undefined,dynamic_lookup
     --host_linkopt=-Wl,-undefined,dynamic_lookup
+    # Restore the system libraries linked by MongoDB's Apple toolchain.
+    --linkopt=-Wl,-framework,CoreFoundation
+    --linkopt=-Wl,-framework,Security
+    --linkopt=-lresolv
   )
   PLATFORM_BAZEL_ARGS=(
     # Override .bazelrc :macos default of -c dbg.
@@ -173,6 +177,13 @@ Darwin)
     --action_env=DEVELOPER_DIR="${DEVELOPER_DIR:-$(xcode-select -p)}"
     --action_env=MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-11.0}"
   )
+  if [[ "${build_platform}" == osx-arm64 && "${target_platform}" == osx-64 ]]; then
+    # MongoDB's .bazelrc otherwise targets the ARM build machine.
+    PLATFORM_BAZEL_ARGS+=(
+      --platforms=//bazel_toolchain:target_platform
+      --cpu=darwin_x86_64
+    )
+  fi
   ;;
 
 *)
@@ -191,25 +202,45 @@ BAZEL_ARGS=(
   "${DEFINES[@]}"
 )
 
+# conda-forge's Bazel 7.5 checks that its preinstalled files are dated
+# more than nine years ahead. Refresh only a private copy. Keep the same
+# directory depth so the relocated helpers can still find $BUILD_PREFIX/lib.
+bazel_root=$(mktemp -d "${BUILD_PREFIX}/share/mongo-bazel.XXXXXX")
+ls -l "${BUILD_PREFIX}"/share/bazel/install/*/A-server.jar
+cp -R "${BUILD_PREFIX}/share/bazel/install" "${bazel_root}/install"
+find "${bazel_root}/install" -type f -exec touch -mt "$(( $(date +%Y) + 10 ))10101010" {} +
+
 # install-core builds mongod + mongos (per upstream docs/building.md).
-bazel build "${BAZEL_ARGS[@]}" install-core
+bazel --output_user_root="${bazel_root}" build "${BAZEL_ARGS[@]}" install-core
 
 mkdir -p "${PREFIX}/bin"
 cp -v bazel-bin/install/bin/mongod "${PREFIX}/bin/mongod"
 cp -v bazel-bin/install/bin/mongos "${PREFIX}/bin/mongos"
 chmod +x "${PREFIX}/bin/mongod" "${PREFIX}/bin/mongos"
 
-# dynamic_lookup defers unresolved symbols to load time; fail here instead.
+# Cross builds skip package tests. Verify the requested Mach-O slice before packaging.
 if [ "$(uname -s)" = "Darwin" ]; then
+  case "${target_platform}" in
+    osx-64)    _expected_arch=x86_64 ;;
+    osx-arm64) _expected_arch=arm64 ;;
+    *) echo "Unsupported macOS target: ${target_platform}" >&2; exit 1 ;;
+  esac
   for _bin in mongod mongos; do
-    if nm -m "${PREFIX}/bin/${_bin}" | grep -q "dynamically looked up"; then
-      echo "ERROR: ${_bin} has unresolved dynamic_lookup symbols" >&2
+    if ! "${LIPO:-lipo}" "${PREFIX}/bin/${_bin}" -verify_arch "${_expected_arch}"; then
+      echo "ERROR: could not verify ${_expected_arch} in ${_bin} for ${target_platform}" >&2
+      file "${PREFIX}/bin/${_bin}" >&2
+      exit 1
+    fi
+    # Read all of nm's output so an early match cannot cause SIGPIPE under pipefail.
+    if ! nm -arch "${_expected_arch}" -m -u "${PREFIX}/bin/${_bin}" |
+        awk '/\(dynamically looked up\)/ { print; bad = 1 } END { exit bad + 0 }' >&2; then
+      echo "ERROR: ${_bin} failed the dynamic_lookup symbol check" >&2
       exit 1
     fi
   done
-  unset _bin
+  unset _expected_arch _bin
 fi
 
 # Remove bazel's large symlinked output trees.
-bazel clean --expunge || true
+bazel --output_user_root="${bazel_root}" clean --expunge || true
 

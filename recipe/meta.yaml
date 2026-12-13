@@ -13,8 +13,9 @@ source:
     - patches/0003-mozjs-gate-wrapper-comparison-operators-ElementType-behind-DefineComparisonOps-for-MSVC-14.4x.patch  # [win]
     - patches/0004-mozjs-constrain-ProtectedData-for-C-20-MSVC-14.4x.patch  # [win]
     - patches/0005-resharding_util-split-deeply-nested-pipeline-literals-to-avoid-MSVC-C1060.patch  # [win]
+    - patches/0006-macos-cross-generators.patch  # [build_platform == "osx-arm64" and target_platform == "osx-64"]
 build:
-  number: 0
+  number: 1
   # MongoDB distributes ppc64le only for Enterprise Edition
   skip: true  # [ppc64le]
 
