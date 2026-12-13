@@ -1,7 +1,7 @@
-From 6ab0ed34ce43f84dc2084ad858c147e5aa8013a5 Mon Sep 17 00:00:00 2001
+From fa00e7757967efc3c8ca94bac2c9eb92b53f3f0b Mon Sep 17 00:00:00 2001
 From: Nehal J Wani <nehaljw.kkd1@gmail.com>
 Date: Sun, 7 Jun 2026 16:54:30 +0200
-Subject: [PATCH 01/25] Do not inject debug info unnecessarily
+Subject: [PATCH 01/26] Do not inject debug info unnecessarily
 
 Requires humongous amount of disk space for intermediate objects
 
@@ -11,7 +11,7 @@ Co-authored-by: tropicrainforest <tropicrainforest27017@gmail.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/SConstruct b/SConstruct
-index b40ccd42cc2..b1b3574c436 100644
+index b40ccd42..b1b3574c 100644
 --- a/SConstruct
 +++ b/SConstruct
 @@ -3079,7 +3079,7 @@ if env.TargetOSIs('posix'):

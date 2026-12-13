@@ -1,7 +1,7 @@
-From 97eab4bbe39302bf6f0a5e98acd227f22869565d Mon Sep 17 00:00:00 2001
+From f0bbb4cc98530a2e32d59c5f871cea8479043d70 Mon Sep 17 00:00:00 2001
 From: Nehal J Wani <nehaljw.kkd1@gmail.com>
 Date: Sun, 7 Jun 2026 16:54:32 +0200
-Subject: [PATCH 10/25] Don't inject ICU Macros if using pre-compiled library
+Subject: [PATCH 10/26] Don't inject ICU Macros if using pre-compiled library
 
 Co-authored-by: tropicrainforest <tropicrainforest27017@gmail.com>
 ---
@@ -9,7 +9,7 @@ Co-authored-by: tropicrainforest <tropicrainforest27017@gmail.com>
  1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/src/third_party/mozjs/SConscript b/src/third_party/mozjs/SConscript
-index 4bbe345f65c..dedbbcc2570 100644
+index 4bbe345f..dedbbcc2 100644
 --- a/src/third_party/mozjs/SConscript
 +++ b/src/third_party/mozjs/SConscript
 @@ -3,6 +3,7 @@

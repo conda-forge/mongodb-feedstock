@@ -1,7 +1,7 @@
-From bc424b70011b5a494305af57b4d9541030a3600d Mon Sep 17 00:00:00 2001
+From edcef742cab961bcd7a3e2afee20896ff3025472 Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Sun, 7 Jun 2026 16:54:34 +0200
-Subject: [PATCH 21/25] pcre: drop ERROR_CONDITION_ATOMIC_ASSERTION_EXPECTED
+Subject: [PATCH 21/26] pcre: drop ERROR_CONDITION_ATOMIC_ASSERTION_EXPECTED
  (removed in pcre2 10.45)
 
 MongoDB vendors pcre2 10.40, whose header defines the error constant
@@ -13,7 +13,7 @@ a different error, and conda-forge now ships 10.47.
  1 file changed, 1 deletion(-)
 
 diff --git a/src/mongo/util/pcre.h b/src/mongo/util/pcre.h
-index 5f5652918c9..3b03c2f463d 100644
+index 5f565291..3b03c2f4 100644
 --- a/src/mongo/util/pcre.h
 +++ b/src/mongo/util/pcre.h
 @@ -155,7 +155,6 @@ namespace mongo::pcre {

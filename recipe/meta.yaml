@@ -34,6 +34,7 @@ source:
     - patches/0023-mozjs-constrain-ProtectedData-for-C-20-MSVC-14.4x.patch      # [win]
     - patches/0024-resharding_util-split-deeply-nested-pipeline-literal.patch   # [win]
     - patches/0025-SConstruct-use-the-conda-activated-MSVC-env-instead-.patch   # [win]
+    - patches/0026-Use-an-explicit-comparator-for-S2-search-states.patch        # [osx]
 build:
   number: 0
   detect_binary_files_with_prefix: false

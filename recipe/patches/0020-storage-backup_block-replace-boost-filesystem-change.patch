@@ -1,7 +1,7 @@
-From f4c386ee590463506be06dd97accca4252871a7b Mon Sep 17 00:00:00 2001
+From d1cb2e496f794f6e0885d34145d93bd995bd4785 Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Sun, 7 Jun 2026 16:54:34 +0200
-Subject: [PATCH 20/25] storage/backup_block: replace
+Subject: [PATCH 20/26] storage/backup_block: replace
  boost::filesystem::change_extension (removed in boost 1.87)
 
 backup_block.cpp called boost::filesystem::change_extension, which Boost removed
@@ -12,7 +12,7 @@ Replace it with replace_extension.
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/mongo/db/storage/backup_block.cpp b/src/mongo/db/storage/backup_block.cpp
-index 9b8dc29f209..602d4f9d1a1 100644
+index 9b8dc29f..602d4f9d 100644
 --- a/src/mongo/db/storage/backup_block.cpp
 +++ b/src/mongo/db/storage/backup_block.cpp
 @@ -59,7 +59,7 @@ std::string extractIdentFromPath(const boost::filesystem::path& dbpath,

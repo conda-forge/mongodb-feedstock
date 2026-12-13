@@ -1,7 +1,7 @@
-From 7fbf385871941cee2f162c85611254a30eb81344 Mon Sep 17 00:00:00 2001
+From 6d3d6ee3d64b74fc5daf90575da50346447f748d Mon Sep 17 00:00:00 2001
 From: Henrik Edin <henrik.edin@mongodb.com>
 Date: Tue, 25 Apr 2023 12:17:29 +0000
-Subject: [PATCH 14/25] SERVER-76473 Fix compiling S2 lib for Windows with
+Subject: [PATCH 14/26] SERVER-76473 Fix compiling S2 lib for Windows with
  VS2022
 
 ---
@@ -9,7 +9,7 @@ Subject: [PATCH 14/25] SERVER-76473 Fix compiling S2 lib for Windows with
  1 file changed, 6 deletions(-)
 
 diff --git a/src/third_party/s2/s2cellid.cc b/src/third_party/s2/s2cellid.cc
-index 2cc7969172f..1140ca3ec8f 100644
+index 2cc79691..1140ca3e 100644
 --- a/src/third_party/s2/s2cellid.cc
 +++ b/src/third_party/s2/s2cellid.cc
 @@ -560,9 +560,3 @@ string S2CellId::slowToString() const {

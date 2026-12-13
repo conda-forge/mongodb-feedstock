@@ -1,7 +1,7 @@
-From f238b0cb0bcd76b6303de77f0a28c04d20b2d2b0 Mon Sep 17 00:00:00 2001
+From c48ede0ea5c881cf553b702e1cc20f9a5591d736 Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Sun, 7 Jun 2026 16:54:35 +0200
-Subject: [PATCH 24/25] resharding_util: split deeply-nested pipeline literals
+Subject: [PATCH 24/26] resharding_util: split deeply-nested pipeline literals
  to avoid MSVC C1060
 
 Windows/MSVC-only: backported from the 8.0 port, since 7.0 and 8.0 share the
@@ -15,7 +15,7 @@ C1060 ("compiler out of heap space").
  1 file changed, 29 insertions(+), 28 deletions(-)
 
 diff --git a/src/mongo/db/s/resharding/resharding_util.cpp b/src/mongo/db/s/resharding/resharding_util.cpp
-index 5a7ca2ef08b..a8515e3a4bd 100644
+index 5a7ca2ef..a8515e3a 100644
 --- a/src/mongo/db/s/resharding/resharding_util.cpp
 +++ b/src/mongo/db/s/resharding/resharding_util.cpp
 @@ -257,21 +257,26 @@ std::unique_ptr<Pipeline, PipelineDeleter> createOplogFetchingPipelineForReshard

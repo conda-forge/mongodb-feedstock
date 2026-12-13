@@ -1,7 +1,7 @@
-From 1117c67760a5b41ac52d7699fc3dfd4e4a120ac1 Mon Sep 17 00:00:00 2001
+From 4477f505f5537b663d1fc8f5ad40e3b910a1ef07 Mon Sep 17 00:00:00 2001
 From: "H. Vetinari" <h.vetinari@gmx.com>
 Date: Sun, 7 Jun 2026 16:54:32 +0200
-Subject: [PATCH 12/25] use same discovery mechanism for system-boost on win as
+Subject: [PATCH 12/26] use same discovery mechanism for system-boost on win as
 
 Co-authored-by: tropicrainforest <tropicrainforest27017@gmail.com>
 ---
@@ -9,7 +9,7 @@ Co-authored-by: tropicrainforest <tropicrainforest27017@gmail.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/third_party/SConscript b/src/third_party/SConscript
-index 74808075214..8c7366526a7 100644
+index 74808075..8c736652 100644
 --- a/src/third_party/SConscript
 +++ b/src/third_party/SConscript
 @@ -423,7 +423,7 @@ boostEnv = env.Clone()
