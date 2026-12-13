@@ -1,7 +1,7 @@
-From f4bde4f43428f0bbefadc06f5fcb198edde8f27d Mon Sep 17 00:00:00 2001
+From 352ddc1bdae7b2885917ca7bf383a93bf408c2c8 Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Thu, 18 Jun 2026 23:09:43 +0200
-Subject: [PATCH 3/8] Add explicit rules_cc bazel_dep for apparent-name
+Subject: [PATCH 3/9] Add explicit rules_cc bazel_dep for apparent-name
  resolution
 
 The conda-forge bazel-toolchain (gen-bazel-toolchain) emits a BUILD file
@@ -15,7 +15,7 @@ Declare rules_cc explicitly (0.0.16, matching the transitive version).
  1 file changed, 1 insertion(+)
 
 diff --git a/MODULE.bazel b/MODULE.bazel
-index 75a416912e8..c3b4e43403e 100644
+index 75a41691..c3b4e434 100644
 --- a/MODULE.bazel
 +++ b/MODULE.bazel
 @@ -1,6 +1,7 @@

@@ -1,7 +1,7 @@
-From 85b725177ae31f78a18d3441f2e5d45e399b6a63 Mon Sep 17 00:00:00 2001
+From bf6d89885410b0f0dcd14f1a5db7ebf06eff642c Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Thu, 18 Jun 2026 23:07:13 +0200
-Subject: [PATCH 1/8] Remove unguarded enterprise-module headers from
+Subject: [PATCH 1/9] Remove unguarded enterprise-module headers from
  core_headers_library
 
 The core_headers_library target in src/BUILD.bazel lists
@@ -15,7 +15,7 @@ compilation.
  1 file changed, 89 deletions(-)
 
 diff --git a/src/BUILD.bazel b/src/BUILD.bazel
-index 633853c87f5..a31785f04d8 100644
+index 633853c8..a31785f0 100644
 --- a/src/BUILD.bazel
 +++ b/src/BUILD.bazel
 @@ -239,95 +239,6 @@ mongo_cc_library(
