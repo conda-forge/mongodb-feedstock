@@ -1,4 +1,4 @@
-From a2484334d86b819a043fac6bd2b6741addd02973 Mon Sep 17 00:00:00 2001
+From 85e6ecd4c96b69979146b40b910b314c470f2693 Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Sat, 1 Aug 2026 18:10:50 +0200
 Subject: [PATCH 2/6] Make tool_to_path basename check tolerate cross-prefixed
@@ -16,7 +16,7 @@ first because it also ends with "clang".
  1 file changed, 10 insertions(+), 6 deletions(-)
 
 diff --git a/src/mongo/util/version_constants_gen.py b/src/mongo/util/version_constants_gen.py
-index 5640a9ef568..02b811628df 100644
+index 950c6e65650..4ab42909598 100644
 --- a/src/mongo/util/version_constants_gen.py
 +++ b/src/mongo/util/version_constants_gen.py
 @@ -35,12 +35,16 @@ def tool_to_path(tool, compiler_path):
