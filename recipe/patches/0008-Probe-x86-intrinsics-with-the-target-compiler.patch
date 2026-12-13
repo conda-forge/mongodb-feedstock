@@ -1,7 +1,7 @@
 From 8c77399ab8c391e2766aab650807358e05e0c5c1 Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Sat, 12 Dec 2026 19:30:30 +0100
-Subject: [PATCH 8/9] Probe x86 intrinsics with the target compiler
+Subject: [PATCH 08/10] Probe x86 intrinsics with the target compiler
 
 The upstream generator already uses TARGET_ARCH.
 ---

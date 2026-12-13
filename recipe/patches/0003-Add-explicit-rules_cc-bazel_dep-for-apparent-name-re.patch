@@ -1,7 +1,7 @@
 From 352ddc1bdae7b2885917ca7bf383a93bf408c2c8 Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Thu, 18 Jun 2026 23:09:43 +0200
-Subject: [PATCH 3/9] Add explicit rules_cc bazel_dep for apparent-name
+Subject: [PATCH 03/10] Add explicit rules_cc bazel_dep for apparent-name
  resolution
 
 The conda-forge bazel-toolchain (gen-bazel-toolchain) emits a BUILD file
