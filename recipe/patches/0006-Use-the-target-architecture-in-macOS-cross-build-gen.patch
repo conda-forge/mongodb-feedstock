@@ -1,4 +1,4 @@
-From a818e9981179fa1ab9f031ac03e945be84e37733 Mon Sep 17 00:00:00 2001
+From ce0c74cdc99c5a6b608ed6f2850f5ebbee1d9cab Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Sat, 12 Dec 2026 19:30:29 +0100
 Subject: [PATCH 6/6] Use the target architecture in macOS cross-build
@@ -15,7 +15,7 @@ with the target compiler.
  4 files changed, 8 insertions(+), 6 deletions(-)
 
 diff --git a/bazel/toolchains/python/python_toolchain.BUILD.tmpl b/bazel/toolchains/python/python_toolchain.BUILD.tmpl
-index 1fd4d31f..f957a8b0 100644
+index 1fd4d31f128..f957a8b090b 100644
 --- a/bazel/toolchains/python/python_toolchain.BUILD.tmpl
 +++ b/bazel/toolchains/python/python_toolchain.BUILD.tmpl
 @@ -35,7 +35,6 @@ py_runtime_pair(
@@ -28,7 +28,7 @@ index 1fd4d31f..f957a8b0 100644
  )
 \ No newline at end of file
 diff --git a/src/mongo/util/BUILD.bazel b/src/mongo/util/BUILD.bazel
-index 2314a44e..f663b3c2 100644
+index 2314a44ec2e..f663b3c2998 100644
 --- a/src/mongo/util/BUILD.bazel
 +++ b/src/mongo/util/BUILD.bazel
 @@ -689,6 +689,9 @@ generate_config_header(
@@ -42,10 +42,10 @@ index 2314a44e..f663b3c2 100644
      logfile = "version_constants_gen.log",
      output = "version_impl.cpp",
 diff --git a/src/mongo/util/version_constants_gen.py b/src/mongo/util/version_constants_gen.py
-index 5640a9ef..836b2988 100644
+index 02b811628df..78545ee5391 100644
 --- a/src/mongo/util/version_constants_gen.py
 +++ b/src/mongo/util/version_constants_gen.py
-@@ -95,6 +95,7 @@ def get_toolchain_ver(tool, compiler_path, env_vars):
+@@ -99,6 +99,7 @@ def get_toolchain_ver(tool, compiler_path, env_vars):
  #   inVersion: <bool> : should it be included in --version output
  # The `value` field will be passed to bazel
  def default_buildinfo_environment_data(compiler_path, extra_definitions, env_vars):
@@ -53,7 +53,7 @@ index 5640a9ef..836b2988 100644
      data = (
          (
              "distmod",
-@@ -104,7 +105,7 @@ def default_buildinfo_environment_data(compiler_path, extra_definitions, env_var
+@@ -108,7 +109,7 @@ def default_buildinfo_environment_data(compiler_path, extra_definitions, env_var
          ),
          (
              "distarch",
@@ -62,7 +62,7 @@ index 5640a9ef..836b2988 100644
              True,
              True,
          ),
-@@ -140,7 +141,7 @@ def default_buildinfo_environment_data(compiler_path, extra_definitions, env_var
+@@ -144,7 +145,7 @@ def default_buildinfo_environment_data(compiler_path, extra_definitions, env_var
          ),
          (
              "target_arch",
@@ -72,7 +72,7 @@ index 5640a9ef..836b2988 100644
              True,
          ),
 diff --git a/src/third_party/wiredtiger/wt_config_header.py b/src/third_party/wiredtiger/wt_config_header.py
-index 122047dd..d6e0b2bb 100644
+index 122047dd502..d6e0b2bbd15 100644
 --- a/src/third_party/wiredtiger/wt_config_header.py
 +++ b/src/third_party/wiredtiger/wt_config_header.py
 @@ -117,9 +117,8 @@ def sync_file_range_flag() -> list[HeaderDefinition]:
