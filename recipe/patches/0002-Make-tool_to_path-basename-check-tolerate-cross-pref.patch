@@ -1,7 +1,7 @@
-From d6c9d9e16de2e6c1fae6b91078bcdcec53a75db8 Mon Sep 17 00:00:00 2001
+From 12638f35c0d369e087b29b6ae9e22afe4a0f6f72 Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Sat, 1 Aug 2026 18:10:50 +0200
-Subject: [PATCH 2/5] Make tool_to_path basename check tolerate cross-prefixed
+Subject: [PATCH 2/8] Make tool_to_path basename check tolerate cross-prefixed
  compilers
 
 tool_to_path() derives the C++ compiler from the C compiler by an exact
@@ -16,7 +16,7 @@ first because it also ends with "clang".
  1 file changed, 10 insertions(+), 6 deletions(-)
 
 diff --git a/src/mongo/util/version_constants_gen.py b/src/mongo/util/version_constants_gen.py
-index 5640a9ef5..02b811628 100644
+index 950c6e65..4ab42909 100644
 --- a/src/mongo/util/version_constants_gen.py
 +++ b/src/mongo/util/version_constants_gen.py
 @@ -35,12 +35,16 @@ def tool_to_path(tool, compiler_path):

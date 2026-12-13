@@ -1,7 +1,7 @@
-From 8ab03748dee2ef57c4e7e25c52ff7d171a451228 Mon Sep 17 00:00:00 2001
+From bf31b861a08727ec60661b3ebdf6435ca05a686c Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Sat, 1 Aug 2026 18:10:50 +0200
-Subject: [PATCH 3/5] mozjs: gate wrapper-comparison operators ElementType
+Subject: [PATCH 3/8] mozjs: gate wrapper-comparison operators ElementType
  behind DefineComparisonOps for MSVC 14.4x
 
 The templated ==/!= operators in js/ComparisonOperators.h name the
@@ -16,7 +16,7 @@ back to the wrapper type itself.
  1 file changed, 21 insertions(+), 12 deletions(-)
 
 diff --git a/src/third_party/mozjs/include/js/ComparisonOperators.h b/src/third_party/mozjs/include/js/ComparisonOperators.h
-index c7f03fa4c..423150c7d 100644
+index c7f03fa4..423150c7 100644
 --- a/src/third_party/mozjs/include/js/ComparisonOperators.h
 +++ b/src/third_party/mozjs/include/js/ComparisonOperators.h
 @@ -49,6 +49,15 @@ namespace detail {
