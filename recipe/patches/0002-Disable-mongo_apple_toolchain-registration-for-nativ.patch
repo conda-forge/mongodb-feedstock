@@ -1,7 +1,7 @@
-From 045beab4d2f757f74dfe165ab8baea039144acb6 Mon Sep 17 00:00:00 2001
+From 8a8b1a76ea55e6a94825088a3114b0041c60a7d8 Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Thu, 18 Jun 2026 23:08:27 +0200
-Subject: [PATCH 2/7] Disable mongo_apple_toolchain registration for native
+Subject: [PATCH 02/11] Disable mongo_apple_toolchain registration for native
  macOS builds
 
 The mongo_apple_toolchain (bazel/toolchains/cc/mongo_apple/
@@ -16,7 +16,7 @@ to win toolchain resolution, conda-forge's $CC is then used directly.
  1 file changed, 6 deletions(-)
 
 diff --git a/MODULE.bazel b/MODULE.bazel
-index efb0b2729b2..75a416912e8 100644
+index efb0b272..75a41691 100644
 --- a/MODULE.bazel
 +++ b/MODULE.bazel
 @@ -153,12 +153,6 @@ register_execution_platforms("@internal_platforms_do_not_use//host:host")

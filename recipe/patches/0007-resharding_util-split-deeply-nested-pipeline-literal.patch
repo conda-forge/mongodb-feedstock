@@ -1,8 +1,8 @@
-From 1ff61f03874f8fc926bd3467bf9ed3152d84824f Mon Sep 17 00:00:00 2001
+From cd6a78e2a8157a117f2adb056b00c6bbf70bc74a Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Thu, 18 Jun 2026 23:13:28 +0200
-Subject: [PATCH 7/7] resharding_util: split deeply-nested pipeline literals to
- avoid MSVC C1060
+Subject: [PATCH 07/11] resharding_util: split deeply-nested pipeline literals
+ to avoid MSVC C1060
 
 createOplogFetchingPipelineForResharding builds two deeply nested
 Doc/Arr/Value brace-initializer literals (the $or match and the
@@ -15,7 +15,7 @@ not help.
  1 file changed, 29 insertions(+), 28 deletions(-)
 
 diff --git a/src/mongo/db/s/resharding/resharding_util.cpp b/src/mongo/db/s/resharding/resharding_util.cpp
-index ac9a97e2042..ff7da96e5e6 100644
+index 4107b90d..1576372b 100644
 --- a/src/mongo/db/s/resharding/resharding_util.cpp
 +++ b/src/mongo/db/s/resharding/resharding_util.cpp
 @@ -297,21 +297,26 @@ std::unique_ptr<Pipeline, PipelineDeleter> createOplogFetchingPipelineForReshard

@@ -1,0 +1,26 @@
+From 8c77399ab8c391e2766aab650807358e05e0c5c1 Mon Sep 17 00:00:00 2001
+From: tropicrainforest <tropicrainforest27017@gmail.com>
+Date: Sat, 12 Dec 2026 19:30:30 +0100
+Subject: [PATCH 08/11] Probe x86 intrinsics with the target compiler
+
+The upstream generator already uses TARGET_ARCH.
+---
+ src/third_party/wiredtiger/wt_config_header.py | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/src/third_party/wiredtiger/wt_config_header.py b/src/third_party/wiredtiger/wt_config_header.py
+index 122047dd..d6e0b2bb 100644
+--- a/src/third_party/wiredtiger/wt_config_header.py
++++ b/src/third_party/wiredtiger/wt_config_header.py
+@@ -117,9 +117,8 @@ def sync_file_range_flag() -> list[HeaderDefinition]:
+ def x86intrin_header_present() -> list[HeaderDefinition]:
+     log_check("[HAVE_X86INTRIN_H] Checking for x86intrin.h...")
+     
+-    if platform.machine() == "x86_64":
+-        if header_check("<x86intrin.h>"):
+-            return [HeaderDefinition("HAVE_X86INTRIN_H")]
++    if header_check("<x86intrin.h>"):
++        return [HeaderDefinition("HAVE_X86INTRIN_H")]
+ 
+     return []
+ 

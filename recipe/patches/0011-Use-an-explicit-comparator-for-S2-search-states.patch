@@ -1,0 +1,47 @@
+From 1d7b289429df65ff5ea7d5320e8c215feed73c3e Mon Sep 17 00:00:00 2001
+From: tropicrainforest <tropicrainforest27017@gmail.com>
+Date: Sun, 13 Dec 2026 20:55:42 +0100
+Subject: [PATCH 11/11] Use an explicit comparator for S2 search states
+
+Follow Google S2 v0.10.0 and preserve the existing ordering on libc++ 22.
+
+https://github.com/google/s2geometry/blob/v0.10.0/src/s2/s2polyline.cc#L680-L688
+---
+ src/third_party/s2/s2polyline.cc | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/src/third_party/s2/s2polyline.cc b/src/third_party/s2/s2polyline.cc
+index f23401e2..f78a969c 100644
+--- a/src/third_party/s2/s2polyline.cc
++++ b/src/third_party/s2/s2polyline.cc
+@@ -471,11 +471,8 @@ struct SearchState {
+   int j;
+   bool i_in_progress;
+ };
+-}  // namespace
+ 
+-namespace std {
+-template<>
+-struct less<SearchState> {
++struct SearchStateKeyCompare {
+   // This operator is needed for storing SearchStates in a set.  The ordering
+   // chosen has no special meaning.
+   inline bool operator()(SearchState const& lhs, SearchState const& rhs) const {
+@@ -486,7 +483,7 @@ struct less<SearchState> {
+     return !lhs.i_in_progress && rhs.i_in_progress;
+   }
+ };
+-}  // namespace std
++}  // namespace
+ 
+ bool S2Polyline::NearlyCoversPolyline(S2Polyline const& covered,
+                                       S1Angle const& max_error) const {
+@@ -534,7 +531,7 @@ bool S2Polyline::NearlyCoversPolyline(S2Polyline const& covered,
+   //
+   // TODO(user): Benchmark this, and see if the set is worth it.
+   vector<SearchState> pending;
+-  set<SearchState> done;
++  set<SearchState, SearchStateKeyCompare> done;
+ 
+   // Find all possible starting states.
+   for (int i = 0, next_i = NextDistinctVertex(*this, 0);

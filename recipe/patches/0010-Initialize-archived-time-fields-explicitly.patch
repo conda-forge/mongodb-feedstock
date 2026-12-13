@@ -1,0 +1,31 @@
+From 791bceed265d0e6c5967aab7c925cce144e00254 Mon Sep 17 00:00:00 2001
+From: tropicrainforest <tropicrainforest27017@gmail.com>
+Date: Sun, 13 Dec 2026 20:28:45 +0100
+Subject: [PATCH 10/11] Initialize archived time fields explicitly
+
+Pass the time field and initial count to try_emplace so
+libstdc++ 15 does not need to default-construct the tracked string.
+---
+ .../bucket_catalog/bucket_catalog_internal.cpp           | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/src/mongo/db/timeseries/bucket_catalog/bucket_catalog_internal.cpp b/src/mongo/db/timeseries/bucket_catalog/bucket_catalog_internal.cpp
+index 3eab7194..c64e38f1 100644
+--- a/src/mongo/db/timeseries/bucket_catalog/bucket_catalog_internal.cpp
++++ b/src/mongo/db/timeseries/bucket_catalog/bucket_catalog_internal.cpp
+@@ -879,10 +879,11 @@ void archiveBucket(OperationContext* opCtx,
+             .second;
+ 
+     if (archived) {
+-        // If we have an archived bucket, ensure that we've stored the timeField for this UUID
+-        auto& [timeField, refCount] = stripe.collectionTimeFields[bucket.bucketId.collectionUUID];
+-        // Set timeField if we constructed the entry above
+-        if (timeField.empty()) {
++        // Supply both tuple elements because tracked_string has no default allocator.
++        auto [timeFieldIt, inserted] = stripe.collectionTimeFields.try_emplace(
++            bucket.bucketId.collectionUUID, bucket.timeField, int64_t{0});
++        auto& [timeField, refCount] = timeFieldIt->second;
++        if (!inserted && timeField.empty()) {
+             timeField = bucket.timeField;
+         }
+         // Always increase ref-count when archiving
