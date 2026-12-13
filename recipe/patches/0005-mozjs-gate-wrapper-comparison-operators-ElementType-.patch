@@ -1,7 +1,7 @@
-From de5f24484e88e75536d26dc3e8359ece07cfe187 Mon Sep 17 00:00:00 2001
+From 32c6e14402e17cd9f6b0d1175ea15e31beb935e7 Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Thu, 18 Jun 2026 23:11:36 +0200
-Subject: [PATCH 5/7] mozjs: gate wrapper-comparison operators ElementType
+Subject: [PATCH 5/8] mozjs: gate wrapper-comparison operators ElementType
  behind DefineComparisonOps for MSVC 14.4x
 
 The templated ==/!= operators in js/ComparisonOperators.h name the

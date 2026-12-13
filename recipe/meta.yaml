@@ -8,14 +8,14 @@ source:
   url: https://github.com/mongodb/mongo/archive/refs/tags/r{{ version }}.tar.gz
   sha256: 11f28fb5f5f28ab69fb9818644f416b614580fb17bb7e46b6be93762c990b07d
   patches:
-    - patches/0001-community-remove-unguarded-enterprise-hdrs.patch
-    - patches/0002-disable-apple-toolchain-registration.patch  # [osx]
-    - patches/0003-add-rules-cc-bazel-dep.patch
-    - patches/0004-version-constants-gen-tolerate-cross-prefixed-compilers.patch
-    - patches/0005-mozjs-gate-comparison-operators-elementtype-for-msvc-14.4x.patch  # [win]
-    - patches/0006-mozjs-protecteddata-drop-redundant-operator-ne-cxx20.patch  # [win]
-    - patches/0007-resharding-util-split-nested-literals-for-msvc.patch  # [win]
-    - patches/0008-macos-cross-generators.patch  # [build_platform == "osx-arm64" and target_platform == "osx-64"]
+    - patches/0001-Remove-unguarded-enterprise-module-headers-from-core.patch
+    - patches/0002-Disable-mongo_apple_toolchain-registration-for-nativ.patch   # [osx]
+    - patches/0003-Add-explicit-rules_cc-bazel_dep-for-apparent-name-re.patch
+    - patches/0004-Make-tool_to_path-basename-check-tolerate-cross-pref.patch
+    - patches/0005-mozjs-gate-wrapper-comparison-operators-ElementType-.patch   # [win]
+    - patches/0006-mozjs-constrain-ProtectedData-for-C-20-MSVC-14.4x.patch      # [win]
+    - patches/0007-resharding-util-split-nested-literals-for-msvc.patch         # [win]
+    - patches/0008-Use-the-target-architecture-in-macOS-cross-build-gen.patch   # [build_platform == "osx-arm64" and target_platform == "osx-64"]
 build:
   number: 1
   # MongoDB distributes ppc64le only for Enterprise Edition

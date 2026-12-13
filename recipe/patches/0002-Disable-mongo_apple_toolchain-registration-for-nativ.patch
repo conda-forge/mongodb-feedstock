@@ -1,7 +1,7 @@
-From 045beab4d2f757f74dfe165ab8baea039144acb6 Mon Sep 17 00:00:00 2001
+From acd73eb77a7c8c0764dacfaa94c079165efaa000 Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
 Date: Thu, 18 Jun 2026 23:08:27 +0200
-Subject: [PATCH 2/7] Disable mongo_apple_toolchain registration for native
+Subject: [PATCH 2/8] Disable mongo_apple_toolchain registration for native
  macOS builds
 
 The mongo_apple_toolchain (bazel/toolchains/cc/mongo_apple/
