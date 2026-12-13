@@ -16,6 +16,8 @@ cxx_compiler:
 - clangxx
 cxx_compiler_version:
 - '22'
+github_actions_labels:
+- namespace-profile-12cpu-on-osx-arm64
 icu:
 - '78'
 libboost_devel:
