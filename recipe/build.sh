@@ -59,4 +59,20 @@ if [[ $target_platform == linux-* ]]; then
 fi
 
 python buildscripts/scons.py "${_scons_xtra_flags[@]}" generate-ninja
-ninja -f build.ninja install-core
+ninja -f build.ninja install-core || exit $?
+
+# Cross builds skip package tests. Check both installed executables before packaging.
+if [[ $(uname -s) == Darwin ]]; then
+    case "$target_platform" in
+        osx-64)    expected_arch=x86_64 ;;
+        osx-arm64) expected_arch=arm64 ;;
+        *) echo "Unsupported macOS target: $target_platform" >&2; exit 1 ;;
+    esac
+    for bin in mongod mongos; do
+        if ! "${LIPO:-lipo}" "$PREFIX/bin/$bin" -verify_arch "$expected_arch"; then
+            echo "ERROR: could not verify $expected_arch in $bin for $target_platform" >&2
+            file "$PREFIX/bin/$bin" >&2
+            exit 1
+        fi
+    done
+fi
