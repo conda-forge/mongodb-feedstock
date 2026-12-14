@@ -40,7 +40,7 @@ requirements:
     - {{ compiler('c') }}
     - {{ stdlib("c") }}
     - {{ compiler('cxx') }}
-    - python 3.10.*
+    - python {{ python_min }}.*
     - ninja
     - cheetah3
     - packaging
