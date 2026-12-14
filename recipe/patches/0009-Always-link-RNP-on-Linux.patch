@@ -1,0 +1,24 @@
+From c132eb297f954ded3d28b164f09dfa172b29304c Mon Sep 17 00:00:00 2001
+From: tropicrainforest <tropicrainforest27017@gmail.com>
+Date: Mon, 14 Dec 2026 20:25:42 +0100
+Subject: [PATCH 9/9] Always link RNP on Linux
+
+Keep the Cipher factories available when GNU ld reaches librekey.
+---
+ src/third_party/rnp/BUILD.bazel | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/src/third_party/rnp/BUILD.bazel b/src/third_party/rnp/BUILD.bazel
+index 5d616555..595e1c9c 100644
+--- a/src/third_party/rnp/BUILD.bazel
++++ b/src/third_party/rnp/BUILD.bazel
+@@ -200,6 +200,9 @@ cc_library(
+         "dist/src/lib/crypto/sha1cd/sha1.c",
+         "dist/src/lib/crypto/sha1cd/ubc_check.c",
+     ],
++    # librekey calls back into this archive after GNU ld has scanned it.
++    # Keep the Cipher factories available for those later references.
++    alwayslink = True,
+     copts = [
+         "-Wno-unused-parameter",
+         "-Wno-unused-exception-parameter",
