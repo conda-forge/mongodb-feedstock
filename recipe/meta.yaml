@@ -55,10 +55,11 @@ requirements:
     - libboost-devel
     - icu
     # Windows build uses WinHTTP
-    - libcurl  # [not win]
+    - libcurl           # [unix]
+    - liblzma-devel     # [linux]
     # MacOS uses 'Secure Transport'
     # Windows uses 'SChannel'
-    - openssl  # [linux]
+    - openssl           # [linux]
     - pcre
     - snappy
     - yaml-cpp
