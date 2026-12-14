@@ -25,9 +25,11 @@ icu:
 libabseil:
 - '20260526'
 libboost_devel:
-- '1.88'
+- '1.86'
 libcurl:
 - '8'
+liblzma_devel:
+- '5'
 openssl:
 - '3.5'
 pcre:

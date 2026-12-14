@@ -19,7 +19,7 @@ icu:
 libabseil:
 - '20260526'
 libboost_devel:
-- '1.88'
+- '1.86'
 pcre:
 - '8'
 python_min:

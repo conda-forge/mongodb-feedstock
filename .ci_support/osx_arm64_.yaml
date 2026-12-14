@@ -23,7 +23,7 @@ icu:
 libabseil:
 - '20260526'
 libboost_devel:
-- '1.88'
+- '1.86'
 libcurl:
 - '8'
 macos_machine:
