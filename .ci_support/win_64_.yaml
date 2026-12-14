@@ -1,5 +1,7 @@
 c_compiler:
-- vs2022
+- vs
+c_compiler_version:
+- '2022'
 c_stdlib:
 - vs
 channel_sources:
@@ -7,19 +9,23 @@ channel_sources:
 channel_targets:
 - conda-forge main
 cxx_compiler:
-- vs2022
+- vs
+cxx_compiler_version:
+- '2022'
 github_actions_labels:
-- cirun-openstack-cpu-large
+- namespace-profile-16cpu-on-win-64
 icu:
-- '75'
+- '78'
 libabseil:
-- '20240722'
+- '20260526'
 libboost_devel:
 - '1.86'
 pcre:
 - '8'
+python_min:
+- '3.11'
 snappy:
-- '1.2'
+- '1.3'
 target_platform:
 - win-64
 zlib:
