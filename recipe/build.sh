@@ -35,6 +35,23 @@ unset _isa
 # Generates the //bazel_toolchain package (conda compilers as a cc toolchain).
 gen-bazel-toolchain
 
+# The WASM JS engine is built through wasi_transition, which replaces
+# --extra_toolchains with the WASI toolchain. Tools built from inside that
+# configuration (wit-bindgen and its crates) inherit the replaced list, so the
+# conda toolchains passed below never reach them. On Linux nothing else can
+# take their place: .bazelrc sets BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=1 and
+# MongoDB's own toolchain only matches the distributions it knows. Registered
+# toolchains are not touched by the transition, so register them as well.
+if [[ "$(uname -s)" == Linux ]]; then
+  cat >> MODULE.bazel <<'EOF'
+
+register_toolchains(
+    "//bazel_toolchain:cc_cf_toolchain",
+    "//bazel_toolchain:cc_cf_host_toolchain",
+)
+EOF
+fi
+
 # 8.3+ generates per-package .auto_header/ Bazel packages at build time. Only
 # mongo's bazelisk wrapper runs the generator, and its output is gitignored, so
 # the tarball has none. RG_PATH/FORCE_NO_FD keep it off MongoDB's S3 bucket.
