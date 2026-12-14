@@ -157,11 +157,20 @@ Linux)
     --linkopt=-latomic
     # Export dynamic symbols for mongo's backtrace symbol resolution.
     --linkopt=-rdynamic
+    # The embedded WASM object lacks a .note.GNU-stack section.
+    --linkopt=-Wl,-z,noexecstack
   )
   PLATFORM_BAZEL_ARGS=(
     # Mongo source-level select() flag controlling compiler-specific paths.
     --compiler_type=gcc
   )
+  if [[ "${build_platform}" == linux-aarch64 ]]; then
+    # Rust links libc before the native archives used by wizer_driver.
+    # Rescan it after zstd so the loader provides __stack_chk_guard.
+    PLATFORM_BAZEL_ARGS+=(
+      --@rules_rust//rust/settings:extra_exec_rustc_flag=-Clink-arg=-lc
+    )
+  fi
   ;;
 
 Darwin)
@@ -237,6 +246,18 @@ mkdir -p "${PREFIX}/bin"
 cp -v bazel-bin/install/bin/mongod "${PREFIX}/bin/mongod"
 cp -v bazel-bin/install/bin/mongos "${PREFIX}/bin/mongos"
 chmod +x "${PREFIX}/bin/mongod" "${PREFIX}/bin/mongos"
+
+# Check the final ELF headers even when package tests are skipped.
+if [[ "${target_platform}" == linux-* ]]; then
+  for _bin in mongod mongos; do
+    if ! "${READELF:-readelf}" -W -l "${PREFIX}/bin/${_bin}" |
+        awk '$1 == "GNU_STACK" { ok = ($7 == "RW") } END { exit !ok }'; then
+      echo "ERROR: expected a non-executable GNU_STACK in ${_bin}" >&2
+      exit 1
+    fi
+  done
+  unset _bin
+fi
 
 # Cross builds skip package tests. Verify the requested Mach-O slice before packaging.
 if [ "$(uname -s)" = "Darwin" ]; then
