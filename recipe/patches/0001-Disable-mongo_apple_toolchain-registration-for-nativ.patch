@@ -1,34 +1,29 @@
-From ddab8e5ca3a52b3ef69470150c5a92f45b4a587f Mon Sep 17 00:00:00 2001
+From 36e397f4234d78b0171d7793c43551da59c66d9e Mon Sep 17 00:00:00 2001
 From: tropicrainforest <tropicrainforest27017@gmail.com>
-Date: Sat, 1 Aug 2026 18:10:50 +0200
+Date: Mon, 14 Dec 2026 00:52:49 +0100
 Subject: [PATCH 1/8] Disable mongo_apple_toolchain registration for native
  macOS builds
 
-The mongo_apple_toolchain (bazel/toolchains/cc/mongo_apple/
-mongo_apple_toolchain.bzl) requires LLVM 19 + lld 19 installed via Homebrew
-(brew --prefix llvm@19); failure is unconditional fail(), no skip-env hatch.
-Homebrew is not available in conda-forge CI by policy, and we want to build
-with conda-forge's own clang anyway. Removing the registration here causes
-Bazel's macOS native autodetect (@local_config_cc//:cc-compiler-darwin_*)
-to win toolchain resolution, conda-forge's $CC is then used directly.
+Use the conda toolchain and avoid fetching MongoDB's LLVM distribution.
 ---
- MODULE.bazel | 6 ------
- 1 file changed, 6 deletions(-)
+ MODULE.bazel | 7 -------
+ 1 file changed, 7 deletions(-)
 
 diff --git a/MODULE.bazel b/MODULE.bazel
-index 240ed7af..43207918 100644
+index 1ad39a0c..8d9961ea 100644
 --- a/MODULE.bazel
 +++ b/MODULE.bazel
-@@ -246,12 +246,6 @@ register_execution_platforms("@internal_platforms_do_not_use//host:host")
- ##    "mongo_toolchain_v5",
- ##)
- #
+@@ -238,13 +238,6 @@ setup_mongo_native_toolchain(name = "mongo_native_toolchain")
+ 
+ register_toolchains("@mongo_native_toolchain//:mongo_native_toolchain")
+ 
 -setup_mongo_apple_toolchains_extension = use_extension("//bazel/toolchains/cc/mongo_apple:mongo_apple_toolchain.bzl", "setup_mongo_apple_toolchain_extension")
 -use_repo(setup_mongo_apple_toolchains_extension, "mongo_apple_toolchain")
 -
 -register_toolchains(
 -    "@mongo_apple_toolchain//...",
 -)
- 
- setup_mongo_python_toolchains = use_extension("//bazel:bzlmod.bzl", "setup_mongo_python_toolchains")
- use_repo(
+-
+ # Cross-compilation toolchain for building macOS binaries on Linux
+ setup_mongo_apple_cross_toolchains_extension = use_extension("//bazel/toolchains/cc/mongo_apple_cross:mongo_apple_cross_toolchain.bzl", "setup_mongo_apple_cross_toolchain_extension")
+ use_repo(setup_mongo_apple_cross_toolchains_extension, "mongo_apple_cross_toolchain", "mongo_apple_cross_toolchain_files")

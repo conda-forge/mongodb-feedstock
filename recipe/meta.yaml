@@ -1,4 +1,4 @@
-{% set version = "8.3.18" %}
+{% set version = "9.0.9" %}
 
 package:
   name: mongodb
@@ -6,7 +6,7 @@ package:
 
 source:
   url: https://github.com/mongodb/mongo/archive/refs/tags/r{{ version }}.tar.gz
-  sha256: 04d70171e4eb183f8c6fccba75b7c9bde52acc061a841b5db1082ffc50eee6e2
+  sha256: f25a7e0289969092c2a3e96023b8943b854b42100c442b4d3abd3ef7b83c7f8b
   patches:
     - patches/0001-Disable-mongo_apple_toolchain-registration-for-nativ.patch   # [osx]
     - patches/0002-Make-tool_to_path-basename-check-tolerate-cross-pref.patch
@@ -16,6 +16,7 @@ source:
     - patches/0006-Probe-x86-intrinsics-with-the-target-compiler.patch          # [build_platform == "osx-arm64" and target_platform == "osx-64"]
     - patches/0007-Include-stdlib.h-for-malloc-and-free-in-fmt.patch            # [osx]
     - patches/0008-Use-an-explicit-comparator-for-S2-search-states.patch        # [osx]
+    - patches/0009-Always-link-RNP-on-Linux.patch                               # [linux]
 build:
   number: 0
   # MongoDB distributes ppc64le only for Enterprise Edition
@@ -26,10 +27,11 @@ requirements:
     - {{ compiler('c') }}
     - {{ compiler('cxx') }}
     - {{ stdlib('c') }}
-    # 8.0's .bazelversion pins bazel 7.5; 7.6+ drops flags mongo's .bazelrc uses.
+    # MongoDB 9.0.9 pins a fork of Bazel 7.5.0 in .bazelversion.
     - bazel =7.5
     - bazel-toolchain  # [not win]
-    - python >=3.10
+    - python >=3.13,<4
+    - pyyaml  # bazel/resmoke/derive_suite_selectors.py
     - pip
     # Provides rg for the .auto_header generator invoked from build.sh, which
     # calls it via RG_PATH. Without this package that step fails.
@@ -40,9 +42,10 @@ requirements:
     - cyrus-sasl
 
 test:
+  requires:
+    - python
+    - pymongo >=4
   commands:
-    - mongod --version
-    - mongos --version
     - mongod --help
     - mongos --help
 
@@ -50,24 +53,25 @@ about:
   home: https://www.mongodb.com/
   license: SSPL-1.0
   license_family: OTHER
-  # mongod/mongos statically link all vendored third-party libs. Per
-  # README.third_party.md these are covered by mongo's consolidated
-  # distsrc/THIRD-PARTY-NOTICES or each lib's own LICENSE (below). folly and
-  # zstd are not in THIRD-PARTY-NOTICES (added with the Bazel build), so their
-  # LICENSE files are listed explicitly.
+  # Supplement the upstream notices with individual library licenses.
+  # The Linux extension loader uses RNP, libsexpp, bzip2 and json-c.
   license_file:
     - LICENSE-Community.txt
     - distsrc/THIRD-PARTY-NOTICES
     - README.third_party.md
     - src/third_party/abseil-cpp/dist/LICENSE
+    - src/third_party/bzip2/dist/LICENSE  # [linux]
     - src/third_party/fmt/dist/LICENSE
     - src/third_party/folly/dist/LICENSE
     - src/third_party/gperftools/dist/COPYING
     - src/third_party/icu4c-57.1/LICENSE
     - src/third_party/immer/dist/LICENSE
     - src/third_party/IntelRDFPMathLib20U1/eula.txt
+    - src/third_party/json-c/dist/COPYING  # [linux]
     - src/third_party/libbson/dist/COPYING
     - src/third_party/pcre2/LICENCE
+    - src/third_party/rnp/dist/LICENSE.md  # [linux]
+    - src/third_party/rnp/dist/src/libsexpp/LICENSE.md  # [linux]
     - src/third_party/s2/LICENSE-2.0.txt
     - src/third_party/snappy/dist/COPYING
     - src/third_party/tcmalloc/dist/LICENSE

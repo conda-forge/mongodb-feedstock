@@ -35,6 +35,23 @@ unset _isa
 # Generates the //bazel_toolchain package (conda compilers as a cc toolchain).
 gen-bazel-toolchain
 
+# The WASM JS engine is built through wasi_transition, which replaces
+# --extra_toolchains with the WASI toolchain. Tools built from inside that
+# configuration (wit-bindgen and its crates) inherit the replaced list, so the
+# conda toolchains passed below never reach them. On Linux nothing else can
+# take their place: .bazelrc sets BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=1 and
+# MongoDB's own toolchain only matches the distributions it knows. Registered
+# toolchains are not touched by the transition, so register them as well.
+if [[ "$(uname -s)" == Linux ]]; then
+  cat >> MODULE.bazel <<'EOF'
+
+register_toolchains(
+    "//bazel_toolchain:cc_cf_toolchain",
+    "//bazel_toolchain:cc_cf_host_toolchain",
+)
+EOF
+fi
+
 # 8.3+ generates per-package .auto_header/ Bazel packages at build time. Only
 # mongo's bazelisk wrapper runs the generator, and its output is gitignored, so
 # the tarball has none. RG_PATH/FORCE_NO_FD keep it off MongoDB's S3 bucket.
@@ -52,6 +69,9 @@ t.join()
 if not (a['ok'] and s['ok']):
     sys.exit('auto_header generation failed: %r %r' % (a['err'], s['err']))
 "
+
+# The upstream wrapper generates the selectors that resmoke.bzl loads during analysis.
+python -X utf8 bazel/resmoke/derive_suite_selectors.py
 
 DEFINES=(
   # Mongo derives MONGO_VERSION from `git describe`; empty in tarball builds.
@@ -137,11 +157,20 @@ Linux)
     --linkopt=-latomic
     # Export dynamic symbols for mongo's backtrace symbol resolution.
     --linkopt=-rdynamic
+    # The embedded WASM object lacks a .note.GNU-stack section.
+    --linkopt=-Wl,-z,noexecstack
   )
   PLATFORM_BAZEL_ARGS=(
     # Mongo source-level select() flag controlling compiler-specific paths.
     --compiler_type=gcc
   )
+  if [[ "${build_platform}" == linux-aarch64 ]]; then
+    # Rust links libc before the native archives used by wizer_driver.
+    # Rescan it after zstd so the loader provides __stack_chk_guard.
+    PLATFORM_BAZEL_ARGS+=(
+      --@rules_rust//rust/settings:extra_exec_rustc_flag=-Clink-arg=-lc
+    )
+  fi
   ;;
 
 Darwin)
@@ -218,6 +247,18 @@ cp -v bazel-bin/install/bin/mongod "${PREFIX}/bin/mongod"
 cp -v bazel-bin/install/bin/mongos "${PREFIX}/bin/mongos"
 chmod +x "${PREFIX}/bin/mongod" "${PREFIX}/bin/mongos"
 
+# Check the final ELF headers even when package tests are skipped.
+if [[ "${target_platform}" == linux-* ]]; then
+  for _bin in mongod mongos; do
+    if ! "${READELF:-readelf}" -W -l "${PREFIX}/bin/${_bin}" |
+        awk '$1 == "GNU_STACK" { ok = ($7 == "RW") } END { exit !ok }'; then
+      echo "ERROR: expected a non-executable GNU_STACK in ${_bin}" >&2
+      exit 1
+    fi
+  done
+  unset _bin
+fi
+
 # Cross builds skip package tests. Verify the requested Mach-O slice before packaging.
 if [ "$(uname -s)" = "Darwin" ]; then
   case "${target_platform}" in
@@ -239,6 +280,27 @@ if [ "$(uname -s)" = "Darwin" ]; then
     fi
   done
   unset _expected_arch _bin
+fi
+
+# The Intel macOS job skips run_test.py. Check the precompiled JS engine
+# inside both binaries before deleting Bazel's outputs.
+if [[ "${target_platform}" == osx-64 && "${build_platform}" == osx-arm64 ]]; then
+  python - "${PREFIX}/bin" <<'PYTHON'
+import mmap
+import sys
+from pathlib import Path
+
+guest = Path("bazel-bin/src/mongo/scripting/mozjs/wasm/mozjs_wasm_api.cwasm").read_bytes()
+# Wasmtime 44 emits ELF even on macOS. Check ELF64, little-endian and EM_X86_64.
+if not guest.startswith(b"\x7fELF\x02\x01") or int.from_bytes(guest[18:20], "little") != 62:
+    sys.exit("Expected an x86_64 Wasmtime component for osx-64")
+for name in ("mongod", "mongos"):
+    with (Path(sys.argv[1]) / name).open("rb") as f, mmap.mmap(
+        f.fileno(), 0, access=mmap.ACCESS_READ
+    ) as binary:
+        if binary.find(guest) < 0:
+            sys.exit(f"{name} does not embed the expected SpiderMonkey WASM component")
+PYTHON
 fi
 
 # Remove bazel's large symlinked output trees.
