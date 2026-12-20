@@ -3,6 +3,29 @@ About mongodb-feedstock
 
 Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/mongodb-feedstock/blob/main/LICENSE.txt)
 
+
+About mongodb
+-------------
+
+Home: https://www.mongodb.com/
+
+Package license: SSPL-1.0
+
+Summary: The MongoDB Database
+
+Development: https://github.com/mongodb/mongo
+
+Documentation: https://docs.mongodb.com/
+
+MongoDB is a general-purpose, document-based, distributed database built
+for modern application developers and for the cloud era. This package
+provides the community edition `mongod` server and `mongos` router.
+The legacy `mongo` shell was removed in MongoDB 8.0.
+
+
+About mongodb
+-------------
+
 Home: https://www.mongodb.com/
 
 Package license: SSPL-1.0

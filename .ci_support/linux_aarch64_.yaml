@@ -24,6 +24,8 @@ libcurl:
 - '8'
 openssl:
 - '3.5'
+python_min:
+- '3.13'
 target_platform:
 - linux-aarch64
 zip_keys:
