@@ -30,7 +30,7 @@ requirements:
     # MongoDB 9.0.9 pins a fork of Bazel 7.5.0 in .bazelversion.
     - bazel =7.5
     - bazel-toolchain  # [not win]
-    - python >=3.13,<4
+    - python {{ python_min }}
     - pyyaml  # bazel/resmoke/derive_suite_selectors.py
     - pip
     # Provides rg for the .auto_header generator invoked from build.sh, which
@@ -43,7 +43,7 @@ requirements:
 
 test:
   requires:
-    - python
+    - python {{ python_min }}
     - pymongo >=4
   commands:
     - mongod --help
